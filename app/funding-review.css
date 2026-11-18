@@ -75,3 +75,29 @@ summary { cursor: pointer; color: var(--accent); font-weight: 650; }
   #comparison { min-width: 35rem; }
 }
 .item-detail { display: block; font-size: .84rem; color: var(--muted); }
+.review-links { display: flex; flex-wrap: wrap; gap: .45rem .65rem; margin-bottom: 1.15rem; }
+.review-links a { display: inline-flex; align-items: center; min-height: 2.6rem; border: 1px solid var(--line); border-radius: .35rem; padding: .4rem .7rem; background: #fff; font-weight: 650; }
+.review-links a:hover { background: var(--pale); }
+#focused-system .system-record { border: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; align-items: start; }
+#focused-system .system-record > h3, #focused-system .system-record > .id { display: none; }
+#focused-system .record + .record { margin-top: 0; }
+#focused-system .actions { align-items: center; }
+#focused-system-action:empty { display: none; }
+.audit-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin-bottom: .75rem; }
+.audit-count { display: grid; gap: .15rem; padding: .55rem .65rem; border: 1px solid var(--line); border-radius: .35rem; }
+.audit-count strong { color: var(--accent); font-size: 1.6rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.audit-count span { font-size: .85rem; overflow-wrap: anywhere; }
+.audit-filter { display: grid; gap: .25rem; max-width: 20rem; margin: .65rem 0; font-weight: 650; }
+.audit-filter select { width: 100%; min-width: 0; }
+.audit-candidates { margin: 0; padding-left: 1.5rem; }
+.audit-candidates li { padding: .55rem 0 .55rem .15rem; border-top: 1px solid var(--line); }
+.audit-candidates li > a { font-weight: 700; }
+.audit-candidates p { margin: 0; font-size: .9rem; }
+.audit-finding { display: block; font-size: .88rem; margin-top: .25rem; }
+@media (max-width: 43rem) {
+  #focused-system .system-record { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 29rem) {
+  .audit-summary { grid-template-columns: minmax(0, 1fr); }
+  .audit-count { display: flex; align-items: baseline; gap: .55rem; }
+}

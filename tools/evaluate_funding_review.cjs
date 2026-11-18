@@ -1,7 +1,7 @@
 "use strict";
 
 const model = require("../app/funding-review-model.js");
-const { records, auditRecords } = require("../app/funding-review-records.json");
+const { records, auditRecords, auditCohort } = require("../app/funding-review-records.json");
 const systems = require("../app/data/systems.json");
 const fallback = require("../app/data/forecast.json").metrics.fallback_at_risk_probability;
 const { id: snapshot } = require("../app/data/snapshot.json");
@@ -41,6 +41,15 @@ if (process.argv.includes("--audit")) {
     systemId: id, ...record, sources: sources.map(({ date, url, locator }) => ({ date, url, label: locator })),
   })));
   assert.deepEqual(auditRecords, projected);
+  assert.deepEqual(auditCohort, {
+    reviewedOn: ledger.reviewedOn,
+    budget: freeze.settings.budget,
+    smallSystemPriority: freeze.settings.smallSystemPriority,
+    shortlistCost: freeze.screened.cost,
+    candidates: ledger.items.map(({ id, rank, modeledCost, disposition, action }) => ({
+      id, rank, modeledCost, disposition, action,
+    })),
+  });
 
   // Scope evidence updates the review ledger. The optimizer retains its frozen system-level inputs.
   const audited = model.compare(candidates, tracked, budget, smallSystemPriority);

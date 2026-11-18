@@ -57,6 +57,15 @@
   const systems = model.prepare(rows, forecast.metrics.fallback_at_risk_probability);
   const byId = new Map(systems.map((system) => [system.id, system]));
   const knownIds = new Set(byId.keys());
+  const audit = dataset.auditCohort;
+  const auditedSystems = new Map(audit.candidates.map((candidate) => [candidate.id, candidate]));
+  const findingLabels = {
+    confirmed: "Construction funding found",
+    "partially documented": "Partial evidence",
+    unresolved: "Unresolved system match",
+  };
+  let focusedSystemId = null;
+  let focusedGroupHome = null;
   const publicRecords = [...dataset.records, ...dataset.additionalRecords, ...(dataset.auditRecords ?? [])];
   const builtIn = new Map([
     ...[...dataset.records, ...dataset.additionalRecords].map((record) => [model.projectKey(record), "public sample"]),
@@ -107,7 +116,100 @@
     $("no-projects").hidden = Boolean(matches);
   }
 
+  function renderAudit() {
+    const totals = new Map();
+    let cohortCost = 0;
+    for (const { disposition, modeledCost } of audit.candidates) {
+      totals.set(disposition, (totals.get(disposition) ?? 0) + 1);
+      cohortCost += modeledCost;
+    }
+    const tiles = Object.entries(findingLabels).map(([disposition, label]) => {
+      const tile = element("div", undefined, "audit-count");
+      tile.append(element("strong", totals.get(disposition) ?? 0), element("span", label));
+      return tile;
+    });
+    $("audit-summary").replaceChildren(...tiles);
+    const percent = new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 1 });
+    $("audit-coverage").textContent = "Reviewed " + audit.reviewedOn + ". This fixed cohort accounts for " +
+      money.format(cohortCost) + " in modeled costs (" + percent.format(cohortCost / audit.shortlistCost) +
+      " of the screened shortlist). The audit used a " + money.format(audit.budget) +
+      " budget and " + percent.format(audit.smallSystemPriority) + " small-system priority.";
+    renderAuditCandidates();
+  }
+
+  function renderAuditCandidates() {
+    const filter = $("audit-filter").value;
+    const visible = audit.candidates.filter(({ disposition }) => !filter || filter === disposition);
+    $("audit-filter-status").textContent = "Showing " + visible.length + " of " + audit.candidates.length +
+      " systems in descending modeled cost.";
+    $("audit-candidates").replaceChildren(...visible.map(({ id, rank, modeledCost, disposition, action }) => {
+      const row = element("li");
+      row.value = rank;
+      const link = element("a", byId.get(id).name);
+      link.href = "#record-" + id;
+      row.append(link, element("span", id + " · " + money.format(modeledCost) + " modeled", "item-detail"),
+        element("strong", findingLabels[disposition], "audit-finding"), element("p", action));
+      return row;
+    }));
+  }
+
+  function renderFocusedSystem() {
+    const host = $("focused-system-projects");
+    if (focusedGroupHome) {
+      focusedGroupHome.replaceWith(host.firstElementChild);
+      focusedGroupHome = null;
+    }
+    host.replaceChildren();
+    const system = byId.get(focusedSystemId);
+    $("focused-system").hidden = !system;
+    if (!system) return;
+
+    const candidate = auditedSystems.get(system.id);
+    $("focused-system-title").textContent = system.name;
+    $("focused-system-identity").textContent = system.id + " · " + system.county + " County" +
+      (candidate ? " · " + findingLabels[candidate.disposition] : "");
+    $("focused-system-action").textContent = candidate?.action ?? "";
+    const group = $("record-" + system.id);
+    if (group) {
+      focusedGroupHome = document.createComment("Project evidence position");
+      group.replaceWith(focusedGroupHome);
+      group.hidden = false;
+      host.append(group);
+    } else {
+      host.append(element("p", "There are no project records for this system in the review."));
+    }
+  }
+
+  function renderFocusedResult() {
+    if (!focusedSystemId) return;
+    const projects = projectsById.get(focusedSystemId) ?? [];
+    const tracked = projects.filter((record) => tracking.has(model.projectKey(record))).length;
+    const open = projects.filter(openForReview).length;
+    const selection = result.screened.some(({ id }) => id === focusedSystemId)
+      ? "On the modeled shortlist" : "Outside the modeled shortlist";
+    $("focused-system-result").textContent = selection + " · " + tracked +
+      (tracked === 1 ? " scope tracked" : " scopes tracked") + " · " + open + " open for review";
+  }
+
+  function navigateReview() {
+    const systemId = location.hash.match(/^#record-(CA\d{7})$/i)?.[1]?.toUpperCase();
+    focusedSystemId = knownIds.has(systemId) ? systemId : null;
+    renderFocusedSystem();
+    filterCards();
+    renderFocusedResult();
+    if (focusedSystemId) {
+      $("focused-system-title").focus({ preventScroll: true });
+      $("focused-system").scrollIntoView();
+    } else if (location.hash === "#candidate-audit") {
+      $("audit-details").open = true;
+      $("candidate-title").focus({ preventScroll: true });
+      $("candidate-audit").scrollIntoView();
+    }
+  }
+
   function renderCards() {
+    focusedGroupHome = null;
+    $("focused-system-projects").replaceChildren();
     projectsById = model.groupProjects([...publicRecords, ...local.values()]);
     $("coverage").textContent = format.format(publicRecords.length) + " public records across " +
       model.groupProjects(publicRecords).size + " systems. " + local.size + " browser-local records.";
@@ -119,6 +221,7 @@
       for (const record of projects) group.append(projectCard(record));
       return group;
     }));
+    renderFocusedSystem();
     filterCards();
   }
 
@@ -211,7 +314,7 @@
     const screenedSystemIds = presets.filter((record) => presetKeys.has(model.projectKey(record)))
       .map(({ systemId }) => systemId);
     result = model.compare(systems, screenedSystemIds, budget, reserve);
-    for (const checkbox of $("records").querySelectorAll("input[data-track]")) {
+    for (const checkbox of $("review").querySelectorAll("input[data-track]")) {
       const key = checkbox.dataset.track;
       checkbox.checked = tracking.has(key);
       const state = checkbox.closest("article").querySelector(".action");
@@ -240,12 +343,15 @@
     $("result-status").textContent = count + (count === 1 ? " scope tracked. " : " scopes tracked. ") +
       (result.excluded.size ? "Legacy preset active. " + changes : "Project tracking keeps the system allocation intact.");
     const reviewed = model.summarize(result.screened, publicRecords);
+    const previousEvidence = model.summarize(result.screened, dataset.records);
     $("evidence-status").textContent = "Current public evidence on this shortlist: " +
       reviewed.construction + " systems with documented construction scopes and " +
-      reviewed.unknown + " with funding status still unverified.";
+      reviewed.unknown + " with funding status still unverified. The original sample counted " +
+      previousEvidence.unknown + " unverified.";
     list("added", result.added);
     list("removed", result.removed, "removed");
     list("shortlist-items", result.screened);
+    renderFocusedResult();
   }
 
   function trackOnly(projects) {
@@ -263,6 +369,21 @@
   $("all").addEventListener("click", () => trackOnly(presets));
   $("reset").addEventListener("click", () => trackOnly([]));
   $("project-search").addEventListener("input", filterCards);
+  $("audit-filter").addEventListener("change", renderAuditCandidates);
+  $("replay-audit").addEventListener("click", () => {
+    $("budget").value = String(audit.budget / 1e6);
+    $("reserve").value = String(audit.smallSystemPriority);
+    trackOnly(presets);
+    $("result-title").focus({ preventScroll: true });
+    $("result-title").scrollIntoView();
+  });
+  window.addEventListener("hashchange", navigateReview);
+  $("add-focused-project").addEventListener("click", () => {
+    $("local-form").open = true;
+    const fields = $("record-form").elements;
+    fields.systemId.value = focusedSystemId;
+    fields.projectId.focus();
+  });
   $("budget").addEventListener("change", renderResults);
   $("reserve").addEventListener("change", renderResults);
 
@@ -312,6 +433,7 @@
       "reported_population", "modeled_cost_usd", "legacy_system_screen", "selected_before", "selected_after",
       "selected_by_screened_ranking", "project_id", "funding_stage", "project_status", "record_origin", "scope",
       "tracked_separately", "open_for_review", "next_action", "notes", "source_dates", "source_urls",
+      "audit_rank", "audit_disposition", "audit_next_action",
     ];
     const rows = [];
     for (const system of systems) {
@@ -320,10 +442,16 @@
       if (!projects.length && !before.has(id) && !after.has(id) && !heuristic.has(id)) continue;
       const prefix = [manifest.id, build.id, budget, reserve];
       const identity = [id, system.name, system.county];
-      rows.push([
+      const systemRow = [
         ...prefix, "system", ...identity, system.pop, system.cost, result.excluded.has(id),
         before.has(id), after.has(id), heuristic.has(id),
-      ]);
+      ];
+      const candidate = auditedSystems.get(id);
+      if (candidate) {
+        systemRow.length = columns.indexOf("audit_rank");
+        systemRow.push(candidate.rank, candidate.disposition, candidate.action);
+      }
+      rows.push(systemRow);
       for (const record of projects) {
         rows.push([
           ...prefix, "project", ...identity, "", "", "", "", "", "",
@@ -345,6 +473,8 @@
 
   renderCards();
   renderResults();
+  renderAudit();
   $("load-status").hidden = true;
   $("review").hidden = false;
+  navigateReview();
 })();

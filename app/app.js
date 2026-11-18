@@ -314,7 +314,8 @@
       <div><span class="l">Weighted priority score</span><b>${fmtN(plan.ben[i])}</b></div>
       ${s.pv != null ? `<div><span class="l">Diagnostic violation estimate (unvalidated)</span><b>${pct(s.pv, 0)}</b></div>` : ""}
       <div><span class="l">Selected when costs vary</span><b>${fresh ? `${scen.hits[i]} of ${scen.K} scenarios` : plan.stabOK ? pct(s.p[plan.stabK]) + " of stress tests" : "run the scenarios"}</b></div></div>
-      <div style="margin-top:10px">${routeLine(i)}</div>${s.analytes ? `<div class="mute">Issue: ${esc(s.analytes)}</div>` : ""}`;
+      <div style="margin-top:10px">${routeLine(i)}</div>${s.analytes ? `<div class="mute">Issue: ${esc(s.analytes)}</div>` : ""}
+      <p class="detail-evidence"><a id="detailEvidence" href="funding-review.html#record-${encodeURIComponent(s.id)}">Open project funding evidence</a></p>`;
     $("#detailX").onclick = closeDetail;
     if (focusedId) $("#" + focusedId)?.focus({preventScroll: true});
   }

@@ -25,6 +25,21 @@
   </div>
   <p id="load-status" role="status">Loading the California snapshot and project records…</p>
   <div id="review" hidden>
+    <nav class="review-links" aria-label="Funding review sections">
+      <a href="#record-CA1010044">Try the Huron funding case</a>
+      <a href="#candidate-audit">Explore audited candidates</a>
+    </nav>
+    <section id="focused-system" class="panel" aria-labelledby="focused-system-title" hidden>
+      <h2 id="focused-system-title" tabindex="-1"></h2>
+      <p id="focused-system-identity" class="subtle"></p>
+      <p id="focused-system-result" class="result" role="status" aria-atomic="true"></p>
+      <p id="focused-system-action"></p>
+      <div id="focused-system-projects" class="scope-cards"></div>
+      <div class="actions">
+        <button type="button" id="add-focused-project">Add local project evidence</button>
+        <a href="#candidate-audit">View audited candidates</a>
+      </div>
+    </section>
     <section class="panel" aria-labelledby="scenario-title">
       <h2 id="scenario-title">Model a new-award shortlist</h2>
       <div class="controls">
@@ -41,7 +56,7 @@
     </section>
 
     <section class="panel" aria-labelledby="result-title">
-      <h2 id="result-title">How the shortlist changes</h2>
+      <h2 id="result-title" tabindex="-1">How the shortlist changes</h2>
       <p class="result" id="result-status" role="status" aria-atomic="true"></p>
       <p class="subtle" id="evidence-status"></p>
       <div class="table-scroll" role="region" aria-label="Scenario comparison" tabindex="0">
@@ -57,6 +72,26 @@
       </div>
       <button type="button" id="export">Download scenario and sources (CSV)</button>
       <details id="shortlist"><summary>Inspect the screened shortlist</summary><ul id="shortlist-items"></ul></details>
+    </section>
+
+    <section id="candidate-audit" class="panel" aria-labelledby="candidate-title">
+      <h2 id="candidate-title" tabindex="-1">Audited funding candidates</h2>
+      <div id="audit-summary" class="audit-summary"></div>
+      <p id="audit-coverage" class="subtle"></p>
+      <button type="button" id="replay-audit">Replay the audited scenario</button>
+      <details id="audit-details">
+        <summary>Browse the 20 reviewed systems</summary>
+        <label class="audit-filter">Evidence finding
+          <select id="audit-filter">
+            <option value="">All systems</option>
+            <option value="confirmed">Construction funding found</option>
+            <option value="partially documented">Partial evidence</option>
+            <option value="unresolved">Unresolved system match</option>
+          </select>
+        </label>
+        <p id="audit-filter-status" class="subtle" role="status"></p>
+        <ol id="audit-candidates" class="audit-candidates"></ol>
+      </details>
     </section>
 
     <section class="panel" aria-labelledby="records-title">

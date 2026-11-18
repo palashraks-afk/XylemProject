@@ -841,5 +841,153 @@
         }
       ]
     }
-  ]
+  ],
+  "auditCohort": {
+    "reviewedOn": "2026-11-18",
+    "budget": 500000000,
+    "smallSystemPriority": 0.3,
+    "shortlistCost": 486128575,
+    "candidates": [
+      {
+        "id": "CA1610005",
+        "rank": 1,
+        "modeledCost": 13454925,
+        "disposition": "partially documented",
+        "action": "Retain. A consolidation listing and two distinct municipal scopes were found. Verify execution and construction financing separately."
+      },
+      {
+        "id": "CA1510013",
+        "rank": 2,
+        "modeledCost": 12395963,
+        "disposition": "confirmed",
+        "action": "Track the funded Phase 1 scope. Check current execution milestones and any separately documented later phase."
+      },
+      {
+        "id": "CA5410006",
+        "rank": 3,
+        "modeledCost": 12376161,
+        "disposition": "confirmed",
+        "action": "Track only Well 11 treatment. Verify construction completion and any separate current scope before changing candidate eligibility."
+      },
+      {
+        "id": "CA1910149",
+        "rank": 4,
+        "modeledCost": 12043490,
+        "disposition": "confirmed",
+        "action": "Track only the district-financed replacement well. Check city capital-plan scopes separately."
+      },
+      {
+        "id": "CA1910020",
+        "rank": 5,
+        "modeledCost": 11960322,
+        "disposition": "partially documented",
+        "action": "Retain. CPUC testimony describes separate capital needs. Verify current utility implementation, rate authorization, and any public construction agreement."
+      },
+      {
+        "id": "CA2410010",
+        "rank": 6,
+        "modeledCost": 11211812,
+        "disposition": "partially documented",
+        "action": "Retain. Obtain the TCP construction agreement and confirm whether proposed Well 16 work overlaps the TCP solution."
+      },
+      {
+        "id": "CA2710850",
+        "rank": 7,
+        "modeledCost": 10966269,
+        "disposition": "partially documented",
+        "action": "Retain. Verify the enacted appropriation, subsequent phases and construction financing before classifying the potable well as funded construction."
+      },
+      {
+        "id": "CA1010001",
+        "rank": 8,
+        "modeledCost": 10799933,
+        "disposition": "unresolved",
+        "action": "Retain. Fresno approved the Fancher Creek scope for the named utility. Verify the connection to CA1010001 and signed agreement. Keep the Rolling Hills award lead with CA2010009."
+      },
+      {
+        "id": "CA1010025",
+        "rank": 9,
+        "modeledCost": 10736567,
+        "disposition": "confirmed",
+        "action": "Track TCP treatment. Check any additional storage scope for agreement overlap before treating it as a separate funding need."
+      },
+      {
+        "id": "CA4510004",
+        "rank": 10,
+        "modeledCost": 10556401,
+        "disposition": "confirmed",
+        "action": "Existing state construction agreement is confirmed. Verify its detailed scope and completion. Keep the 2026 intake emergency and potential permanent follow-up visible until overlap is known."
+      },
+      {
+        "id": "CA2810004",
+        "rank": 11,
+        "modeledCost": 10087066,
+        "disposition": "partially documented",
+        "action": "Retain. Municipal bonds have been issued for a combined infrastructure program. Reconcile project-by-project allocations and the separate distribution-system plan."
+      },
+      {
+        "id": "CA1010044",
+        "rank": 12,
+        "modeledCost": 10030442,
+        "disposition": "confirmed",
+        "action": "Track the treatment plant agreement. Keep the separate storage-tank rehabilitation open for verification of its own agreement and delivery status."
+      },
+      {
+        "id": "CA2410002",
+        "rank": 13,
+        "modeledCost": 10027661,
+        "disposition": "confirmed",
+        "action": "Track only the surface-water treatment plant project. Verify completion and the scope of any follow-on distribution proposal."
+      },
+      {
+        "id": "CA2410011",
+        "rank": 14,
+        "modeledCost": 9884433,
+        "disposition": "partially documented",
+        "action": "Retain. The record documents a fundable planning application. Verify a signed planning award and separate construction financing."
+      },
+      {
+        "id": "CA1910160",
+        "rank": 15,
+        "modeledCost": 9764599,
+        "disposition": "confirmed",
+        "action": "Track the executed district loan at its documented scope. Keep the State Revolving Fund listing open until agreement and overlap are verified."
+      },
+      {
+        "id": "CA1510021",
+        "rank": 16,
+        "modeledCost": 9658239,
+        "disposition": "confirmed",
+        "action": "Track the funded treatment and well-improvement scope. Verify current delivery and financing of any independently scoped replacement wells."
+      },
+      {
+        "id": "CA5010008",
+        "rank": 17,
+        "modeledCost": 9334596,
+        "disposition": "confirmed",
+        "action": "Track completed Well 7 scope. Keep proposed consolidation and longer-term supply reliability needs open with their own evidence."
+      },
+      {
+        "id": "CA1010028",
+        "rank": 18,
+        "modeledCost": 9294263,
+        "disposition": "confirmed",
+        "action": "Track funded Well 8 construction. Keep fluoride-compliance planning open and check the limits of the historical arsenic project."
+      },
+      {
+        "id": "CA5410009",
+        "rank": 19,
+        "modeledCost": 9089768,
+        "disposition": "confirmed",
+        "action": "Track only the scope named in the June 2025 executed entry. Identify the TCP project’s own agreement and overlap before drawing any broader conclusion."
+      },
+      {
+        "id": "CA0610002",
+        "rank": 20,
+        "modeledCost": 9077172,
+        "disposition": "confirmed",
+        "action": "Track the joint well-construction agreement. Verify its latest completion date and distinguish future scopes by project ID."
+      }
+    ]
+  }
 }
