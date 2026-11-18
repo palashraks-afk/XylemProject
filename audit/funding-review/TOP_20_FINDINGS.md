@@ -1,0 +1,25 @@
+# Twenty-system funding audit
+
+**13 systems had documented construction funding for at least one project, six had partial evidence, and one remained unresolved.** The original model marked all 20 as funding unverified. This is a cost-prioritized review of a fixed cohort. Its counts describe those 20 systems.
+
+**Judge demo.** Search for **CA1010044** in Funding Review. Huron has an executed agreement for water treatment plant improvements (project **1010044-001C**, agreement **D1802002**). The State Water Board separately lists water storage tank rehabilitation (**EDWG-1010044-002C**). Track the treatment plant project. The tank stays open for agreement verification and Huron stays in the modeled shortlist. The CSV preserves all three facts in the system row and its two project rows. Riverdale presents a second example. Its district documents grants for Well 8, and the State Board lists a separate fluoride-compliance planning project. [Huron agreement register](https://www.waterboards.ca.gov/water_issues/programs/grants_loans/srf/docs/CWSRF-program-review.pdf) · [State Board comprehensive list, pp. 11 and 14](https://www.waterboards.ca.gov/drinking_water/services/funding/documents/2026/appendix-b-dwsrf-comprehensive-list-26-27.pdf) · [Riverdale Well 8 environmental study, p. 2-1](https://files.ceqanet.lci.ca.gov/296023-1/attachment/KnyAyQfoQAWKru38PECWnHKzaEbe5vbQH_lsaL32q2ctvIs-LNmn0fmVwDd6ivABI8mxiHoDNkOFsKoN0)
+
+## Method
+
+1. Replayed the $500 million budget with 30% small-system priority and all six original construction scopes tracked. Frozen inputs also include an equity weight of 1, $250,000 upward cost rounding, a 500-connection small-system threshold, the five-year at-risk weighting, and route adjustments off.
+2. Ranked the 109 unverified systems on the 112-system screened shortlist by descending modeled cost, then ascending public water system ID. Froze the first 20 before beginning research. They total **$212,750,082**, or **43.8%** of the screened shortlist's **$486,128,575** in modeled costs. [Frozen cohort, settings, commit and snapshot](top-20-freeze.json)
+3. Searched exact IDs, numeric ID stems, and aliases against the State Board's DWSRF and EDWG lists, executive director reports and agreement records. Cross-checked locally published council, county, district and environmental records as applicable. Recorded source locators, project IDs, dispositions, and leads requiring reconciliation. Project IDs beginning with REVIEW identify evidence records where an agency project number was unavailable. SCH identifiers point to CEQA filings. [Detailed evidence ledger](top-20-audit.json) · [Spreadsheet-ready ledger](top-20-audit.csv)
+4. Classified a system as **confirmed** when an executed agreement or an official funding record confirmed construction financing for a project associated with that system. This includes specified historical scopes and district financing. **Partially documented** covers an attributable project with listings, proposals, planning evidence, or program-level financing. **Unresolved** covers an uncertain system match or conflicting scope/status. Bakman's Fresno grant authorization names the utility, and the Rolling Hills listing names a different PWSID, so an exact beneficiary match for the frozen ID remains open.
+
+The latest November 16 combined workbook and the DFA compilation were identified, but their spreadsheet contents were inaccessible in this review. AppSTAT's public landing page was accessible. Per-application results were unavailable. The audit uses the August 2026 list PDFs, EDWG releases, and other dated sources in the ledger, including later amendments where found. AppSTAT covers applications under review and excludes parties that already received an agreement. [DWSRF source index](https://www.waterboards.ca.gov/drinking_water/services/funding/SRF.html) · [EDWG project lists](https://www.waterboards.ca.gov/drinking_water/services/funding/expedited-grant-funding.html) · [AppSTAT](https://public.waterboards.ca.gov/dfaAppSTAT/)
+
+## Evidence-only rerun
+
+| Screened method | Systems | Modeled cost | Unverified before → after | Documented construction before → after | Entered / left |
+|---|---:|---:|---:|---:|---:|
+| Allocation | 112 | $486,128,575 | 109 → 90 | 0 → 13 | 0 / 0 |
+| Benefit-per-dollar ranking | 114 | $485,895,119 | 111 → 92 | 0 → 13 | 0 / 0 |
+
+Weighted scores and population sums were identical within each method before and after the evidence update. The audit found project funding or related evidence at 19 previously unverified systems. The project records support a scope-level review, while the modeled cost and benefit inputs describe whole systems. The audit establishes no dollar savings, duplicate awards, or eligibility decisions. The original presets retain their historical system exclusions and comparison results.
+
+Run **node tools/evaluate_funding_review.cjs --audit** to verify the freeze, app evidence projection, and rerun. The default command reproduces the original five-budget comparison.

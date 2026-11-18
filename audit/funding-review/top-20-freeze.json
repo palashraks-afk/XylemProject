@@ -1,0 +1,157 @@
+{
+  "baselineCommit": "d9f2a22d9f9656baf504b6490e247aeb0461d0f1",
+  "snapshot": "806032f64da14561b81c55e72179ec22f299774fa97b9b5f08c4742909f9c0bd",
+  "settings": {
+    "budget": 500000000,
+    "smallSystemPriority": 0.3,
+    "trackedSystemIds": [
+      "CA5401003",
+      "CA5410017",
+      "CA1100616",
+      "CA1500588",
+      "CA1500296",
+      "CA2000544"
+    ],
+    "equityWeight": 1,
+    "riskHorizonYears": 5,
+    "atRiskMethod": "Five-year cumulative risk with frozen forecast fallback; failing systems weighted at 1",
+    "smallSystemMaxConnections": 500,
+    "costRoundingUsd": 250000,
+    "routeAdjustments": false,
+    "priorityRule": "Two passes: small-system priority then remaining candidates"
+  },
+  "screened": {
+    "systems": 112,
+    "small": 70,
+    "population": 393196,
+    "cost": 486128575,
+    "roundedCost": 500000000,
+    "benefit": 619770.7537290913,
+    "construction": 0,
+    "unknown": 109
+  },
+  "selection": "Twenty highest modeled costs among screened systems with unverified funding status, descending by modeled cost, then ascending by public water system ID.",
+  "cohortModeledCost": 212750082,
+  "cohort": [
+    {
+      "rank": 1,
+      "id": "CA1610005",
+      "name": "Lemoore, City Of",
+      "modeledCost": 13454925
+    },
+    {
+      "rank": 2,
+      "id": "CA1510013",
+      "name": "Mcfarland, City Of",
+      "modeledCost": 12395963
+    },
+    {
+      "rank": 3,
+      "id": "CA5410006",
+      "name": "Lindsay, City Of",
+      "modeledCost": 12376161
+    },
+    {
+      "rank": 4,
+      "id": "CA1910149",
+      "name": "Signal Hill - City, Water Dept.",
+      "modeledCost": 12043490
+    },
+    {
+      "rank": 5,
+      "id": "CA1910020",
+      "name": "Cal-Am Water Company - East Pasadena",
+      "modeledCost": 11960322
+    },
+    {
+      "rank": 6,
+      "id": "CA2410010",
+      "name": "Winton Water & Sanitary Dist",
+      "modeledCost": 11211812
+    },
+    {
+      "rank": 7,
+      "id": "CA2710850",
+      "name": "Correctional Training Facility - Soledad",
+      "modeledCost": 10966269
+    },
+    {
+      "rank": 8,
+      "id": "CA1010001",
+      "name": "Bakman Water Company",
+      "modeledCost": 10799933
+    },
+    {
+      "rank": 9,
+      "id": "CA1010025",
+      "name": "City Of Parlier",
+      "modeledCost": 10736567
+    },
+    {
+      "rank": 10,
+      "id": "CA4510004",
+      "name": "Shasta Csa - Jones Valley, #6",
+      "modeledCost": 10556401
+    },
+    {
+      "rank": 11,
+      "id": "CA2810004",
+      "name": "St. Helena, City Of",
+      "modeledCost": 10087066
+    },
+    {
+      "rank": 12,
+      "id": "CA1010044",
+      "name": "Huron, City Of",
+      "modeledCost": 10030442
+    },
+    {
+      "rank": 13,
+      "id": "CA2410002",
+      "name": "City Of Dos Palos",
+      "modeledCost": 10027661
+    },
+    {
+      "rank": 14,
+      "id": "CA2410011",
+      "name": "Le Grand Comm Services Dist",
+      "modeledCost": 9884433
+    },
+    {
+      "rank": 15,
+      "id": "CA1910160",
+      "name": "Tract 349 Mutual Water Co.",
+      "modeledCost": 9764599
+    },
+    {
+      "rank": 16,
+      "id": "CA1510021",
+      "name": "Wasco, City Of",
+      "modeledCost": 9658239
+    },
+    {
+      "rank": 17,
+      "id": "CA5010008",
+      "name": "Hughson, City Of",
+      "modeledCost": 9334596
+    },
+    {
+      "rank": 18,
+      "id": "CA1010028",
+      "name": "Riverdale Public Utility District",
+      "modeledCost": 9294263
+    },
+    {
+      "rank": 19,
+      "id": "CA5410009",
+      "name": "Pixley Public Util Dist",
+      "modeledCost": 9089768
+    },
+    {
+      "rank": 20,
+      "id": "CA0610002",
+      "name": "City Of Colusa",
+      "modeledCost": 9077172
+    }
+  ]
+}

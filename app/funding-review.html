@@ -21,7 +21,7 @@
 <main class="wrap" id="main">
   <div class="intro">
     <h1>Funding review</h1>
-    <p>Check what a proposed water-system allocation would pay for. Review the evidence, track an existing construction scope separately, and see how the modeled shortlist changes.</p>
+    <p>Review funded construction scopes and open drinking-water needs for each water system.</p>
   </div>
   <p id="load-status" role="status">Loading the California snapshot and project records…</p>
   <div id="review" hidden>
@@ -37,15 +37,16 @@
         <button type="button" id="all">Track sample construction scopes</button>
         <button type="button" id="reset">Clear tracking</button>
       </div>
-      <p class="subtle">Tracking sets aside a system row only in this hypothetical new-award scenario. Check whether an actual proposal covers the same scope. Interim, planning, and unverified records stay eligible for modeled review.</p>
+      <p class="subtle">The two presets replay a historical comparison that sets aside whole system rows. Individual project tracking records scope evidence and keeps system costs and selections intact.</p>
     </section>
 
     <section class="panel" aria-labelledby="result-title">
       <h2 id="result-title">How the shortlist changes</h2>
       <p class="result" id="result-status" role="status" aria-atomic="true"></p>
+      <p class="subtle" id="evidence-status"></p>
       <div class="table-scroll" role="region" aria-label="Scenario comparison" tabindex="0">
         <table id="comparison">
-          <thead><tr><th scope="col">Method</th><th scope="col">Systems</th><th scope="col">Small systems</th><th scope="col">Reported population sum</th><th scope="col">Modeled cost</th><th scope="col">Weighted score</th><th scope="col">Construction documented</th><th scope="col">Funding unverified</th></tr></thead>
+          <thead><tr><th scope="col">Method</th><th scope="col">Systems</th><th scope="col">Small systems</th><th scope="col">Reported population sum</th><th scope="col">Modeled cost</th><th scope="col">Weighted score</th><th scope="col">Construction documented in original sample</th><th scope="col">Funding unverified in original sample</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
@@ -60,16 +61,19 @@
 
     <section class="panel" aria-labelledby="records-title">
       <h2 id="records-title">Project evidence</h2>
+      <label class="project-search">Find a water system or project <input id="project-search" type="search" placeholder="Name, system ID, or project ID"></label>
       <p id="coverage" class="subtle"></p>
-      <div id="records" class="records"></div>
-      <details class="local-form">
+      <p id="no-projects" hidden>No matching project records.</p>
+      <details id="local-form" class="local-form">
         <summary>Add or update a local project record</summary>
-        <p class="subtle">Record one scope per system. Your browser stores these notes locally and labels them separately from the public evidence included in the demo.</p>
+        <p class="subtle">Use the same water system ID and a different project ID for a separate scope. Reuse both IDs to update a local record or add another source. If no official ID exists, enter a consistent local ID.</p>
         <form id="record-form">
           <div class="record-fields">
             <label>Water system ID <input name="systemId" list="system-ids" required maxlength="9" placeholder="CA0000000"></label>
             <datalist id="system-ids"></datalist>
-            <label>Funding stage <select name="stage"><option value="unknown">Unverified</option><option value="planning">Planning support</option><option value="interim">Interim support</option><option value="construction">Construction funding documented</option></select></label>
+            <label>Project or agreement ID <input name="projectId" required maxlength="80" placeholder="Project number or local ID"></label>
+            <label>Funding stage <select name="stage"><option value="unknown">Unverified</option><option value="fundable">Fundable listing</option><option value="pending">Application or proposed scope</option><option value="planning">Planning support</option><option value="interim">Interim support</option><option value="construction">Construction funding documented</option></select></label>
+            <label>Project status <input name="status" required maxlength="100" placeholder="e.g. Agreement executed"></label>
             <label>Source date <input name="date" type="date" required></label>
             <label>HTTPS source URL <input name="url" type="url" required maxlength="1000" placeholder="https://"></label>
             <label class="full">Project scope <input name="scope" required maxlength="140"></label>
@@ -79,6 +83,7 @@
           <p id="form-status" role="status"></p>
         </form>
       </details>
+      <div id="records" class="records"></div>
     </section>
   </div>
 </main>

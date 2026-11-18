@@ -8,6 +8,7 @@
   const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
   const storageKey = "xylem-funding-review-records";
   const tracking = new Set();
+  const presetKeys = new Set();
 
   function element(tag, value, className) {
     const node = document.createElement(tag);
@@ -17,7 +18,8 @@
   }
 
   function sourceLink(source) {
-    const label = source.date ? source.label + " (" + source.date + ")" : source.label;
+    const name = source.label || "Local source";
+    const label = source.date ? name + " (" + source.date + ")" : name;
     const href = model.safeSource(source.url);
     if (!href) return element("span", label);
     const link = element("a", label);
@@ -55,21 +57,29 @@
   const systems = model.prepare(rows, forecast.metrics.fallback_at_risk_probability);
   const byId = new Map(systems.map((system) => [system.id, system]));
   const knownIds = new Set(byId.keys());
-  const builtIn = new Map(dataset.records.map((record) => [record.systemId, record]));
+  const publicRecords = [...dataset.records, ...dataset.additionalRecords, ...(dataset.auditRecords ?? [])];
+  const builtIn = new Map([
+    ...[...dataset.records, ...dataset.additionalRecords].map((record) => [model.projectKey(record), "public sample"]),
+    ...(dataset.auditRecords ?? []).map((record) => [model.projectKey(record), "public audit"]),
+  ]);
   const local = new Map();
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
-    if (Array.isArray(saved)) {
-      for (const record of saved) {
-        if (model.validateLocal(record, knownIds) && !builtIn.has(record.systemId)) local.set(record.systemId, record);
-      }
+    for (const record of model.restoreLocal(saved, knownIds)) {
+      const key = model.projectKey(record);
+      if (!builtIn.has(key)) local.set(key, record);
     }
   } catch {
     // Public evidence and the comparison remain usable with storage disabled.
   }
 
-  const records = () => [...builtIn.values(), ...local.values()];
-  const recordFor = (id) => builtIn.get(id) ?? local.get(id);
+  const presets = dataset.records.filter(({ stage }) => stage === "construction");
+  let projectsById;
+  const openForReview = (record) => record.stage !== "construction";
+  const recordState = (record) => tracking.has(model.projectKey(record))
+    ? "Tracked funded scope" : openForReview(record) ? "Open for review" : "Funding documented";
+  const origin = (record) => builtIn.get(model.projectKey(record)) ?? "local entry";
+
   function persist() {
     try {
       localStorage.setItem(storageKey, JSON.stringify([...local.values()]));
@@ -87,60 +97,78 @@
   }
   $("system-ids").append(idOptions);
 
+  function filterCards() {
+    const query = $("project-search").value.trim().toLowerCase();
+    let matches = 0;
+    for (const group of $("records").children) {
+      group.hidden = !group.textContent.toLowerCase().includes(query);
+      if (!group.hidden) matches += 1;
+    }
+    $("no-projects").hidden = Boolean(matches);
+  }
+
   function renderCards() {
-    $("coverage").textContent = "Public records for " + dataset.records.length + " of " + format.format(systems.length) +
-      " systems, reviewed " + dataset.reviewedOn + ". The sample covers different types of projects. " +
-      "Systems without funding evidence remain unverified." +
-      (local.size ? " Local records: " + local.size + "." : "");
-    $("records").replaceChildren(...records().map((record) => {
-      const card = element("article", undefined, "record");
-      card.id = "record-" + record.systemId;
-      const system = byId.get(record.systemId);
-      const [stage, action] = model.stageInfo[record.stage];
-      const ref = element("p", system.id + " · " + system.county + " County" +
-        (local.has(system.id) ? " · Local record" : ""), "id");
-      card.append(element("h3", system.name), ref, element("p", stage, "stage"),
-        element("p", record.scope, "scope"), element("p", record.note),
-        element("p", action, "action"));
-      const sources = element("ul");
-      for (const source of record.sources) {
-        const item = element("li");
-        item.append(sourceLink(source));
-        sources.append(item);
-      }
-      card.append(sources);
-      if (record.stage === "construction") {
-        const label = element("label");
-        const checkbox = element("input");
-        checkbox.type = "checkbox";
-        checkbox.dataset.track = system.id;
-        checkbox.setAttribute("aria-label", "Track " + system.name + " separately");
-        label.append(checkbox, document.createTextNode("Track this funded scope separately"));
-        checkbox.addEventListener("change", () => {
-          if (checkbox.checked) tracking.add(system.id);
-          else tracking.delete(system.id);
-          renderResults();
-        });
-        card.append(label);
-      }
-      if (local.has(system.id)) {
-        const remove = element("button", "Remove local record");
-        remove.type = "button";
-        remove.addEventListener("click", () => {
-          local.delete(system.id);
-          tracking.delete(system.id);
-          const persisted = persist();
-          renderCards();
-          renderResults();
-          const formStatus = $("form-status");
-          formStatus.parentElement.parentElement.open = true;
-          $("record-form").elements.systemId.focus();
-          formStatus.textContent = persisted ? "Local record removed." : "Removed for this session.";
-        });
-        card.append(remove);
-      }
-      return card;
+    projectsById = model.groupProjects([...publicRecords, ...local.values()]);
+    $("coverage").textContent = format.format(publicRecords.length) + " public records across " +
+      model.groupProjects(publicRecords).size + " systems. " + local.size + " browser-local records.";
+    $("records").replaceChildren(...Array.from(projectsById, ([id, projects]) => {
+      const group = element("section", undefined, "system-record");
+      group.id = "record-" + id;
+      const system = byId.get(id);
+      group.append(element("h3", system.name), element("p", id + " · " + system.county + " County", "id"));
+      for (const record of projects) group.append(projectCard(record));
+      return group;
     }));
+    filterCards();
+  }
+
+  function projectCard(record) {
+    const key = model.projectKey(record);
+    const card = element("article", undefined, "record");
+    const [stage, action] = model.stageInfo[record.stage];
+    card.append(element("h4", record.scope), element("p", record.projectId + " · " + origin(record), "id"),
+      element("p", stage, "stage"), element("p", record.status, "scope"), element("p", record.note),
+      element("p", recordState(record), "action"), element("p", action, "subtle"));
+    const sources = element("ul");
+    for (const source of record.sources) {
+      const item = element("li");
+      item.append(sourceLink(source));
+      sources.append(item);
+    }
+    card.append(sources);
+    if (record.stage === "construction") {
+      const label = element("label");
+      const checkbox = element("input");
+      checkbox.type = "checkbox";
+      checkbox.dataset.track = key;
+      checkbox.setAttribute("aria-label", "Track " + record.scope + " (" + record.projectId + ")");
+      label.append(checkbox, document.createTextNode("Track this funded scope"));
+      checkbox.addEventListener("change", () => {
+        if (checkbox.checked) tracking.add(key);
+        else {
+          tracking.delete(key);
+          presetKeys.delete(key);
+        }
+        renderResults();
+      });
+      card.append(label);
+    }
+    if (local.has(key)) {
+      const remove = element("button", "Remove local record");
+      remove.type = "button";
+      remove.addEventListener("click", () => {
+        local.delete(key);
+        tracking.delete(key);
+        const persisted = persist();
+        renderCards();
+        renderResults();
+        $("local-form").open = true;
+        $("record-form").elements.systemId.focus();
+        $("form-status").textContent = persisted ? "Local record removed." : "Removed for this session.";
+      });
+      card.append(remove);
+    }
+    return card;
   }
 
   function list(id, selected, detail) {
@@ -150,21 +178,28 @@
       return;
     }
     target.replaceChildren(...selected.map((system) => {
-      const record = recordFor(system.id);
-      const stage = record?.stage ?? "unknown";
+      const projects = projectsById.get(system.id) ?? [];
       const label = system.name + " (" + system.id + ")";
       const item = element("li");
-      if (record) {
+      if (projects.length) {
         const link = element("a", label);
         link.href = "#record-" + system.id;
+        link.addEventListener("click", () => {
+          $("project-search").value = "";
+          filterCards();
+        });
         item.append(link);
       } else {
         item.append(document.createTextNode(label));
       }
-      const explanation = detail === "removed"
-        ? result.excluded.has(system.id) ? "Tracked separately" : "Changed by reallocation"
-        : model.stageInfo[stage].join(". ");
-      item.append(element("span", explanation, "item-detail"));
+      const open = projects.filter(openForReview);
+      const tracked = projects.filter((record) => tracking.has(model.projectKey(record)));
+      const explanation = [];
+      if (detail === "removed") explanation.push(result.excluded.has(system.id) ? "Set aside in legacy preset" : "Changed by reallocation");
+      if (tracked.length) explanation.push("Tracked: " + tracked.map(({ scope }) => scope).join("; "));
+      if (open.length) explanation.push("Open for review: " + open.map(({ scope }) => scope).join("; "));
+      if (!explanation.length) explanation.push(projects.length ? "Construction funding documented for a specific scope" : "Project funding unverified");
+      item.append(element("span", explanation.join(". "), "item-detail"));
       return item;
     }));
   }
@@ -173,19 +208,24 @@
   function renderResults() {
     budget = Number($("budget").value) * 1e6;
     reserve = Number($("reserve").value);
-    const evidence = records();
-    result = model.compare(systems, evidence, tracking, budget, reserve);
-    for (const checkbox of document.querySelectorAll("input[data-track]")) {
-      checkbox.checked = result.excluded.has(checkbox.dataset.track);
+    const screenedSystemIds = presets.filter((record) => presetKeys.has(model.projectKey(record)))
+      .map(({ systemId }) => systemId);
+    result = model.compare(systems, screenedSystemIds, budget, reserve);
+    for (const checkbox of $("records").querySelectorAll("input[data-track]")) {
+      const key = checkbox.dataset.track;
+      checkbox.checked = tracking.has(key);
+      const state = checkbox.closest("article").querySelector(".action");
+      state.textContent = checkbox.checked ? "Tracked funded scope" : "Funding documented";
+      if (presetKeys.has(key)) state.textContent += " · Legacy system screen";
     }
 
     const methods = [
-      ["Allocation before tracking", result.original],
-      ["Allocation after tracking", result.screened],
-      ["Benefit-per-dollar ranking after tracking", result.baseline],
+      ["Allocation before legacy screen", result.original],
+      ["Allocation after legacy screen", result.screened],
+      ["Benefit-per-dollar ranking after legacy screen", result.baseline],
     ];
     $("comparison").tBodies[0].replaceChildren(...methods.map(([name, set]) => {
-      const values = model.summarize(set, evidence);
+      const values = model.summarize(set, dataset.records);
       const row = element("tr");
       const heading = element("th", name);
       heading.scope = "row";
@@ -195,26 +235,34 @@
       ].map((value) => element("td", typeof value === "number" ? format.format(value) : value)));
       return row;
     }));
-    const tracked = result.excluded.size;
-    $("result-status").textContent = tracked
-      ? format.format(tracked) + (tracked === 1 ? " scope tracked" : " scopes tracked") +
-        ". " + result.added.length + " entered and " + result.removed.length + " left the modeled shortlist."
-      : "Choose a documented construction scope to see how the shortlist changes.";
+    const changes = result.added.length + " entered and " + result.removed.length + " left the modeled shortlist.";
+    const count = tracking.size;
+    $("result-status").textContent = count + (count === 1 ? " scope tracked. " : " scopes tracked. ") +
+      (result.excluded.size ? "Legacy preset active. " + changes : "Project tracking keeps the system allocation intact.");
+    const reviewed = model.summarize(result.screened, publicRecords);
+    $("evidence-status").textContent = "Current public evidence on this shortlist: " +
+      reviewed.construction + " systems with documented construction scopes and " +
+      reviewed.unknown + " with funding status still unverified.";
     list("added", result.added);
     list("removed", result.removed, "removed");
     list("shortlist-items", result.screened);
   }
 
-  function trackOnly(ids) {
+  function trackOnly(projects) {
     tracking.clear();
-    for (const id of ids) tracking.add(id);
+    presetKeys.clear();
+    for (const record of projects) {
+      const key = model.projectKey(record);
+      tracking.add(key);
+      presetKeys.add(key);
+    }
     renderResults();
   }
 
-  $("east").addEventListener("click", () => trackOnly(["CA5401003"]));
-  $("all").addEventListener("click", () => trackOnly(dataset.records
-    .filter((record) => record.stage === "construction").map((record) => record.systemId)));
+  $("east").addEventListener("click", () => trackOnly(presets.filter(({ systemId }) => systemId === "CA5401003")));
+  $("all").addEventListener("click", () => trackOnly(presets));
   $("reset").addEventListener("click", () => trackOnly([]));
+  $("project-search").addEventListener("input", filterCards);
   $("budget").addEventListener("change", renderResults);
   $("reserve").addEventListener("change", renderResults);
 
@@ -223,19 +271,30 @@
     const fields = new FormData(event.currentTarget);
     const record = {
       systemId: fields.get("systemId").trim().toUpperCase(),
+      projectId: fields.get("projectId").trim(),
       stage: fields.get("stage"),
+      status: fields.get("status").trim(),
       scope: fields.get("scope").trim(),
       note: fields.get("note").trim(),
       sources: [{ date: fields.get("date"), label: "Local source", url: fields.get("url").trim() }],
     };
-    if (builtIn.has(record.systemId) || !model.validateLocal(record, knownIds)) {
-      $("form-status").textContent = builtIn.has(record.systemId)
-        ? "This system has public evidence in the demo. Enter a different system ID."
-        : "Enter a system ID from the snapshot, a valid date, an HTTPS link and a project scope.";
+    if (!model.validateLocal(record, knownIds)) {
+      $("form-status").textContent = "Enter a snapshot system ID, project ID, status, scope, valid date and HTTPS source.";
       return;
     }
-    local.set(record.systemId, record);
-    if (record.stage !== "construction") tracking.delete(record.systemId);
+    const key = model.projectKey(record);
+    if (builtIn.has(key)) {
+      $("form-status").textContent = "That project ID already has a public record for this system.";
+      return;
+    }
+    const previous = local.get(key);
+    if (previous && !previous.sources.some(({ date, url }) => date === record.sources[0].date && url === record.sources[0].url)) {
+      record.sources.push(...previous.sources);
+    } else if (previous) {
+      record.sources = previous.sources;
+    }
+    local.set(key, record);
+    if (record.stage !== "construction") tracking.delete(key);
     const persisted = persist();
     renderCards();
     renderResults();
@@ -249,25 +308,33 @@
     const after = ids(result.screened);
     const heuristic = ids(result.baseline);
     const columns = [
-      "snapshot", "ui_build", "budget_usd", "small_system_priority", "system_id", "system_name", "county",
-      "reported_population", "modeled_cost_usd", "tracked_separately", "selected_before", "selected_after",
-      "selected_by_screened_ranking", "funding_stage", "record_origin", "scope", "next_action", "source_dates", "source_urls",
+      "snapshot", "ui_build", "budget_usd", "small_system_priority", "row_type", "system_id", "system_name", "county",
+      "reported_population", "modeled_cost_usd", "legacy_system_screen", "selected_before", "selected_after",
+      "selected_by_screened_ranking", "project_id", "funding_stage", "project_status", "record_origin", "scope",
+      "tracked_separately", "open_for_review", "next_action", "notes", "source_dates", "source_urls",
     ];
-    const rows = systems.filter(({ id }) => before.has(id) || after.has(id) || heuristic.has(id) || result.excluded.has(id))
-      .map((system) => {
-        const id = system.id;
-        const record = recordFor(id);
-        const stage = record?.stage ?? "unknown";
-        return [
-          manifest.id, build.id, budget, reserve, id, system.name, system.county, system.pop, system.cost,
-          result.excluded.has(id), before.has(id), after.has(id), heuristic.has(id),
-          model.stageInfo[stage][0], builtIn.has(id) ? "public sample" : local.has(id) ? "local entry" : "",
-          record?.scope, model.stageInfo[stage][1],
-          record?.sources.map((source) => source.date ?? "").join(" | "),
-          record?.sources.map((source) => source.url).join(" | "),
-        ];
-      });
-    const file = new Blob([[columns, ...rows].map(model.csvLine).join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8" });
+    const rows = [];
+    for (const system of systems) {
+      const { id } = system;
+      const projects = projectsById.get(id) ?? [];
+      if (!projects.length && !before.has(id) && !after.has(id) && !heuristic.has(id)) continue;
+      const prefix = [manifest.id, build.id, budget, reserve];
+      const identity = [id, system.name, system.county];
+      rows.push([
+        ...prefix, "system", ...identity, system.pop, system.cost, result.excluded.has(id),
+        before.has(id), after.has(id), heuristic.has(id),
+      ]);
+      for (const record of projects) {
+        rows.push([
+          ...prefix, "project", ...identity, "", "", "", "", "", "",
+          record.projectId, model.stageInfo[record.stage][0], record.status, origin(record), record.scope,
+          tracking.has(model.projectKey(record)), openForReview(record), model.stageInfo[record.stage][1], record.note,
+          record.sources.map(({ date }) => date ?? "").join(" | "),
+          record.sources.map(({ url }) => url).join(" | "),
+        ]);
+      }
+    }
+    const file = new Blob([[columns, ...rows].map((row) => model.csvLine(columns.map((_, index) => row[index]))).join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(file);
     const link = element("a");
     link.href = url;

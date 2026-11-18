@@ -4,6 +4,8 @@
   "records": [
     {
       "systemId": "CA5401003",
+      "projectId": "EDWG-5401003-001C",
+      "status": "Executed construction agreement; construction started",
       "stage": "construction",
       "scope": "Consolidation with Orosi Public Utility District",
       "note": "The State Water Board approved construction funding, estimated at about $15 million. Tulare County reported the April 2026 start of construction.",
@@ -17,29 +19,33 @@
           "date": "2026-04-22",
           "label": "Tulare County, April 22 groundbreaking",
           "url": "https://tularecounty.ca.gov/rma/news/east-orosi-water-infrastructure-groundbreaking-initiative"
+        },
+        {
+          "date": "2024-06-04",
+          "label": "State Water Board EDWG combined list, Round 2",
+          "url": "https://www.waterboards.ca.gov/drinking_water/services/funding/documents/edwg-project-list-all.pdf"
         }
       ]
     },
     {
       "systemId": "CA3600086",
+      "projectId": "D2517009",
+      "status": "Executed interim operations support agreement",
       "stage": "interim",
-      "scope": "Operations support and bottled-water administration",
-      "note": "Agreement D2517009 provided $337,880 for three years of operations and maintenance assistance. Work plan 6923-C separately documents assistance with bottled-water grant administration.",
+      "scope": "Operations and maintenance support",
+      "note": "Agreement D2517009 provided $337,880 for three years of operations and maintenance assistance.",
       "sources": [
         {
           "date": "2026-06-02",
           "label": "State Water Board Executive Director’s Report, p. 12",
           "url": "https://www.waterboards.ca.gov/board_info/agendas/2026/jun/06022026-7edrpt.pdf"
-        },
-        {
-          "date": "2026-11-04",
-          "label": "State Water Board Executive Director’s Report, p. 10",
-          "url": "https://www.waterboards.ca.gov/board_info/agendas/2026/nov/11042026-5edrpt.pdf"
         }
       ]
     },
     {
       "systemId": "CA2700728",
+      "projectId": "SAMPLE-SAN-ARDO-STATUS",
+      "status": "Unverified",
       "stage": "unknown",
       "scope": "Current project funding status unverified",
       "note": "The public registry identifies this drinking-water system. A county service review documents previous flood damage and repairs. The scope and funding of a current drinking-water project remain unverified.",
@@ -58,6 +64,8 @@
     },
     {
       "systemId": "CA5410017",
+      "projectId": "5410017-003C",
+      "status": "Executed construction agreement amended",
       "stage": "construction",
       "scope": "Construction agreement 5410017-003C",
       "note": "The September amendment raised the documented agreement amount to $10,514,221 and revised the estimated construction completion to November 30, 2027.",
@@ -71,6 +79,8 @@
     },
     {
       "systemId": "CA1100616",
+      "projectId": "EDWG-1100616-001C",
+      "status": "Executed construction agreement amended",
       "stage": "construction",
       "scope": "Construction agreement EDWG-1100616-001C",
       "note": "The September amendment extended the estimated construction completion to April 1, 2029.",
@@ -84,6 +94,8 @@
     },
     {
       "systemId": "CA1500588",
+      "projectId": "EDWG-1510001-002C",
+      "status": "Executed construction agreement",
       "stage": "construction",
       "scope": "Consolidation with Arvin Community Services District",
       "note": "The April executed agreement EDWG-1510001-002C documents a $16 million consolidation project for this scope.",
@@ -97,6 +109,8 @@
     },
     {
       "systemId": "CA1500296",
+      "projectId": "EDWG-1510012-010C",
+      "status": "Executed joint construction agreement",
       "stage": "construction",
       "scope": "Joint consolidation with Lamont Public Utility District",
       "note": "Agreement EDWG-1510012-010C covers both Fuller Acres and Athal. The reported $24,507,702 is the joint agreement amount.",
@@ -110,6 +124,8 @@
     },
     {
       "systemId": "CA2000544",
+      "projectId": "EDWG-2000544-003C",
+      "status": "Executed construction agreement",
       "stage": "construction",
       "scope": "New surface-water treatment facility",
       "note": "The State Water Board documents a $9,563,510 executed construction agreement, EDWG-2000544-003C, for the treatment facility.",
@@ -123,6 +139,8 @@
     },
     {
       "systemId": "CA3700924",
+      "projectId": "D2517016",
+      "status": "Executed interim drinking-water agreement",
       "stage": "interim",
       "scope": "Bottled-water deliveries",
       "note": "April agreement D2517016 provides $368,496 for the purchase and delivery of bottled drinking water.",
@@ -136,6 +154,8 @@
     },
     {
       "systemId": "CA1010042",
+      "projectId": "7049-C",
+      "status": "Approved technical-assistance amendment",
       "stage": "planning",
       "scope": "Planning work plan 7049-C",
       "note": "A September technical-assistance amendment covers planning to address system improvements. The $463,693 is the documented work-plan amount.",
@@ -149,6 +169,8 @@
     },
     {
       "systemId": "CA3310003",
+      "projectId": "7275-B",
+      "status": "Approved technical-assistance amendment",
       "stage": "planning",
       "scope": "Full planning work plan 7275-B",
       "note": "The September technical-assistance amendment documents a $332,595 approved work-plan amount.",
@@ -162,6 +184,8 @@
     },
     {
       "systemId": "CA2702003",
+      "projectId": "7087-D",
+      "status": "Approved technical-assistance amendment",
       "stage": "planning",
       "scope": "Short- and long-term feasibility study",
       "note": "The September amendment to work plan 7087-D documents the feasibility study and a $618,431 approved work-plan amount.",
@@ -170,6 +194,650 @@
           "date": "2026-11-04",
           "label": "State Water Board Executive Director’s Report, p. 11",
           "url": "https://www.waterboards.ca.gov/board_info/agendas/2026/nov/11042026-5edrpt.pdf"
+        }
+      ]
+    }
+  ],
+  "additionalRecords": [
+    {
+      "systemId": "CA3600086",
+      "projectId": "6923-C",
+      "stage": "interim",
+      "status": "Approved technical-assistance work plan",
+      "scope": "Bottled-water grant administration",
+      "note": "The separate work plan supports administration of the bottled-water grant.",
+      "sources": [
+        {
+          "date": "2026-11-04",
+          "label": "State Water Board Executive Director’s Report, p. 10",
+          "url": "https://www.waterboards.ca.gov/board_info/agendas/2026/nov/11042026-5edrpt.pdf"
+        }
+      ]
+    }
+  ],
+  "auditRecords": [
+    {
+      "systemId": "CA1610005",
+      "projectId": "1610005-001C",
+      "stage": "pending",
+      "status": "Comprehensive-list project",
+      "scope": "Sunset Vista Mobile Home Park consolidation",
+      "note": "The August 2026 list includes this project. Verify its financing agreement and the benefiting system boundaries.",
+      "sources": [
+        {
+          "date": "2026-08-03",
+          "url": "https://www.waterboards.ca.gov/drinking_water/services/funding/documents/2026/appendix-b-dwsrf-comprehensive-list-26-27.pdf",
+          "label": "Appendix B, PDF p. 12"
+        }
+      ]
+    },
+    {
+      "systemId": "CA1610005",
+      "projectId": "L160238",
+      "stage": "pending",
+      "status": "Final design documented",
+      "scope": "Well 15 treatment, storage and distribution",
+      "note": "City packet documents final design and planned construction bidding for the separate Well 15 scope.",
+      "sources": [
+        {
+          "date": "2026-02-10",
+          "url": "https://lemoore.com/wp-content/uploads/2026/02/Electronic-Agenda-Packet-2-10-2026-1.pdf",
+          "label": "Well 15 Phase 2 staff report and QK proposal"
+        }
+      ]
+    },
+    {
+      "systemId": "CA1610005",
+      "projectId": "REVIEW-LEMOORE-TTHM-7-11",
+      "stage": "unknown",
+      "status": "Completion work scoped",
+      "scope": "Complete TTHM treatment at Wells 7 and 11",
+      "note": "The February council packet describes substantial prior work and additional design and commissioning work after the original team left.",
+      "sources": [
+        {
+          "date": "2026-02-10",
+          "url": "https://lemoore.com/wp-content/uploads/2026/02/Electronic-Agenda-Packet-2-10-2026-1.pdf",
+          "label": "Wells 7 and 11 TTHM treatment agenda item"
+        }
+      ]
+    },
+    {
+      "systemId": "CA1510013",
+      "projectId": "EDWG-1510013-003C",
+      "stage": "construction",
+      "status": "Executed State Board construction agreement",
+      "scope": "Phase 1 test well, new well and pressure vessel",
+      "note": "The EDWG list shows $8,532,402 and execution on October 14, 2024, in Round 3. The May 2026 notice identifies the Phase 1 components.",
+      "sources": [
+        {
+          "date": "2024-12-04",
+          "url": "https://www.waterboards.ca.gov/board_info/agendas/2024/dec/120424_7_edrpt.pdf",
+          "label": "p. 10, Drinking Water Projects Funded"
+        },
+        {
+          "date": "2026-05-13",
+          "url": "https://ceqanet.lci.ca.gov/2025111093/4",
+          "label": "Document Description"
+        },
+        {
+          "date": "2024-10-14",
+          "url": "https://www.waterboards.ca.gov/drinking_water/services/funding/documents/edwg-project-list-all.pdf",
+          "label": "p. 1, Round 3, McFarland"
+        }
+      ]
+    },
+    {
+      "systemId": "CA5410006",
+      "projectId": "5410006-001C",
+      "stage": "construction",
+      "status": "Executed construction agreement amended",
+      "scope": "Well 11 nitrate and perchlorate treatment",
+      "note": "Executed August 2025 for $5,943,000. September 2026 amendment raised funding to $10,167,600.",
+      "sources": [
+        {
+          "date": "2025-10-07",
+          "url": "https://www.waterboards.ca.gov/board_info/agendas/2025/oct/100725_10_edrpt.pdf",
+          "label": "p. 6, agreements executed"
+        },
+        {
+          "date": "2026-11-04",
+          "url": "https://www.waterboards.ca.gov/board_info/agendas/2026/nov/11042026-5edrpt.pdf",
+          "label": "p. 8, agreements amended"
+        },
+        {
+          "date": "2025-07-14",
+          "url": "https://ceqanet.lci.ca.gov/2024120358/3",
+          "label": "Document Description"
+        }
+      ]
+    },
+    {
+      "systemId": "CA1910149",
+      "projectId": "REVIEW-SIGNAL-HILL-2019-WRD",
+      "stage": "construction",
+      "status": "Executed district construction loan",
+      "scope": "Replacement groundwater well",
+      "note": "Water Replenishment District financial statements document the December 2019 loan with a $1.5 million ceiling and an outstanding June 2025 balance. State grant status unverified.",
+      "sources": [
+        {
+          "date": "2025-06-30",
+          "url": "https://wrdca.specialdistrict.org/files/1e9c7bfa1/Annual%2BComprehensive%2BFinancial%2BReport%2B2025.pdf",
+          "label": "Financial statements, Note 4, City of Signal Hill"
+        },
+        {
+          "date": null,
+          "url": "https://cityofsignalhill.granicus.com/MetaViewer.php?clip_id=1496&meta_id=81991&view_id=2",
+          "label": "Well 8 demolition and Well 10 construction staff item"
+        }
+      ]
+    },
+    {
+      "systemId": "CA1910020",
+      "projectId": "I15-560003",
+      "stage": "pending",
+      "status": "2022 CPUC filing proposed project",
+      "scope": "Raymond Basin replacement well",
+      "note": "The filing addresses a maximum-day supply deficit. The current construction financing and delivery status remain open.",
+      "sources": [
+        {
+          "date": null,
+          "url": "https://docs.cpuc.ca.gov/PublishedDocs/SupDoc/A2207001/5178/492368577.pdf",
+          "label": "pp. 181–182, project I15-560003"
+        },
+        {
+          "date": null,
+          "url": "https://sdwis.waterboards.ca.gov/PDWW/JSP/WaterSystemDetail.jsp?counter=0&tinwsys_is_number=2499&tinwsys_st_code=CA",
+          "label": "Water System Details"
+        }
+      ]
+    },
+    {
+      "systemId": "CA1910020",
+      "projectId": "I15-560005",
+      "stage": "pending",
+      "status": "2022 CPUC filing proposed project",
+      "scope": "Woodward Tanks 2A and 2B replacement",
+      "note": "The testimony identifies a separate seismic storage project. Current financing and status remain open.",
+      "sources": [
+        {
+          "date": null,
+          "url": "https://docs.cpuc.ca.gov/PublishedDocs/SupDoc/A2207001/5178/492368577.pdf",
+          "label": "p. 183, project I15-560005"
+        }
+      ]
+    },
+    {
+      "systemId": "CA2410010",
+      "projectId": "2410010-002C",
+      "stage": "fundable",
+      "status": "Emerging contaminants fundable list",
+      "scope": "1,2,3-TCP mitigation",
+      "note": "The adopted 2026–27 emerging contaminants list shows estimated project cost of $6,609,552. The funding agreement was not verified.",
+      "sources": [
+        {
+          "date": "2026-08-18",
+          "url": "https://www.waterboards.ca.gov/drinking_water/services/funding/documents/2026/ec-fundable-list-26-27.pdf",
+          "label": "PDF p. 1, Winton row"
+        }
+      ]
+    },
+    {
+      "systemId": "CA2410010",
+      "projectId": "REVIEW-WINTON-WELL16",
+      "stage": "pending",
+      "status": "Planning scope documented",
+      "scope": "Well 16 rehabilitation planning",
+      "note": "The district exemption describes data gathering and planning for rehabilitation of an existing well.",
+      "sources": [
+        {
+          "date": null,
+          "url": "https://files.ceqanet.lci.ca.gov/294702-1/attachment/2tSIpqCxckXR6uYdoCE8IX7taMK_gi3Q0zsF7zhKTQXnlYMieHAoFWjAV9RG1yokTIk-rF7V2Vint9Jk0",
+          "label": "p. 1, project description and exemption rationale"
+        }
+      ]
+    },
+    {
+      "systemId": "CA2710850",
+      "projectId": "0016296",
+      "stage": "pending",
+      "status": "Governor’s budget proposed preliminary plans",
+      "scope": "New potable water well",
+      "note": "The FY 2026–27 Governor’s Budget shows $1,079,000 for preliminary plans. It does not document a construction award.",
+      "sources": [
+        {
+          "date": null,
+          "url": "https://ebudget.ca.gov/2026-27/pdf/GovernorsBudget/5210/5225.pdf",
+          "label": "State Building Program Expenditures, CR 28"
+        },
+        {
+          "date": "2026-03-12",
+          "url": "https://sbud.senate.ca.gov/system/files/2026-03/03.12.2026-sub-5-agenda-final.pdf",
+          "label": "CDCR capital outlay agenda"
+        },
+        {
+          "date": null,
+          "url": "https://sdwis.waterboards.ca.gov/PDWW/JSP/WaterSystemDetail.jsp?tinwsys_is_number=3199&tinwsys_st_code=CA&wsnumber=CA2710850",
+          "label": "Water System Details"
+        }
+      ]
+    },
+    {
+      "systemId": "CA1010001",
+      "projectId": "FRESNO-23-1045",
+      "stage": "unknown",
+      "status": "Council adopted grant authorization; system join open",
+      "scope": "Fancher Creek tank and fire-suppression booster station",
+      "note": "The Fresno City Council approved up to $2.7 million in ARPA funding for this construction scope. The council item names the utility. Exact benefiting PWSID and signed agreement were not verified in the records reviewed.",
+      "sources": [
+        {
+          "date": "2023-06-29",
+          "url": "https://fresno.legistar.com/LegislationDetail.aspx?FullText=1&G=5CDFE46C-C830-41E2-821F-18AAEC736CE6&GUID=F6500857-D5BC-4641-8A6E-398142E29A00&ID=6269365&Options=&Search=",
+          "label": "Item 23-1045, adoption and staff report"
+        },
+        {
+          "date": "2026-08-18",
+          "url": "https://www.waterboards.ca.gov/drinking_water/services/funding/documents/2026/appendix-a-dwsrf-fundable-list-26-27.pdf",
+          "label": "Appendix A, PDF p. 2"
+        },
+        {
+          "date": null,
+          "url": "https://sdwis.waterboards.ca.gov/PDWW/JSP/WaterSystemDetail.jsp?tinwsys_is_number=875&tinwsys_st_code=CA&wsnumber=CA1010001",
+          "label": "Water System Details"
+        }
+      ]
+    },
+    {
+      "systemId": "CA1010025",
+      "projectId": "1010025-001C",
+      "stage": "construction",
+      "status": "State Board reports funded construction; amended",
+      "scope": "1,2,3-TCP treatment for groundwater supply",
+      "note": "State Board reported $14,233,850 funded in January 2023. A May 2025 amendment increased funding by $2,296,080 and moved scheduled completion to December 2025.",
+      "sources": [
+        {
+          "date": "2023-03-07",
+          "url": "https://www.waterboards.ca.gov/board_info/exec_dir_rpts/2023/030823_11_edrpt.pdf",
+          "label": "p. 6, funded projects"
+        },
+        {
+          "date": "2025-07-01",
+          "url": "https://www.waterboards.ca.gov/board_info/agendas/2025/jul/071625_11_edrpt.pdf",
+          "label": "Drinking Water Funding Agreements Amended (May 2025)"
+        }
+      ]
+    },
+    {
+      "systemId": "CA1010025",
+      "projectId": "SCH-2024080162",
+      "stage": "pending",
+      "status": "Environmental filing; overlap under review",
+      "scope": "Water storage tank and related site improvements",
+      "note": "City environmental documentation identifies a storage scope. Compare it with the TCP construction contract before treating the tank as a distinct outstanding need.",
+      "sources": [
+        {
+          "date": "2024-08-06",
+          "url": "https://ceqanet.lci.ca.gov/2024080162",
+          "label": "Document Description"
+        }
+      ]
+    },
+    {
+      "systemId": "CA4510004",
+      "projectId": "4510004-006C",
+      "stage": "construction",
+      "status": "Executed construction agreement amended",
+      "scope": "State-funded construction agreement, detailed scope open",
+      "note": "April 2025 agreement amendment extended scheduled completion to March 2026. An earlier amendment covered final budget approval. The amendment summaries leave the detailed scope open.",
+      "sources": [
+        {
+          "date": "2025-06-03",
+          "url": "https://www.waterboards.ca.gov/board_info/agendas/2025/jun/060325_7_edrpt.pdf",
+          "label": "Drinking Water Funding Agreements Amended (April 2025)"
+        },
+        {
+          "date": "2024-01-17",
+          "url": "https://www.waterboards.ca.gov/board_info/agendas/2024/jan/011724_9_edrpt.pdf",
+          "label": "Drinking Water Projects Amended (November 2023)"
+        }
+      ]
+    },
+    {
+      "systemId": "CA4510004",
+      "projectId": "SHASTA-CSA6-2026-INTAKE",
+      "stage": "interim",
+      "status": "County emergency response and loan agenda item",
+      "scope": "Intake failure, emergency pumping and repair",
+      "note": "The county agenda documents the intake failure and a proposed short-term loan of up to $250,000. The connection between this response and project 4510004-006C was not established.",
+      "sources": [
+        {
+          "date": "2026-11-17",
+          "url": "https://comment.shastacounty.gov/GG8304",
+          "label": "Item C14"
+        }
+      ]
+    },
+    {
+      "systemId": "CA2810004",
+      "projectId": "MEASURE-H-2022",
+      "stage": "planning",
+      "status": "Issued municipal bonds; scope-level reconciliation open",
+      "scope": "Combined city infrastructure program",
+      "note": "The first Measure H issuance occurred in November 2022. Listed uses include drinking water, sewer, stormwater and recycled water. A project-specific State Board construction agreement was not verified.",
+      "sources": [
+        {
+          "date": "2022-11-15",
+          "url": "https://www.cityofsthelena.gov/567/Measure-H",
+          "label": "Bond issuance and program uses"
+        }
+      ]
+    },
+    {
+      "systemId": "CA2810004",
+      "projectId": "REVIEW-ST-HELENA-DISTRIBUTION",
+      "stage": "pending",
+      "status": "County grand jury documented remaining need",
+      "scope": "Distribution network rehabilitation plan",
+      "note": "The grand jury asked the city for the project list, costs, funding sources and schedules for the deteriorating distribution system by December 31, 2026.",
+      "sources": [
+        {
+          "date": "2026-06-22",
+          "url": "https://www.napa.courts.ca.gov/system/files/general/st-helena-water-investigation-final-report-06222026-english.pdf",
+          "label": "Recommendations, R2"
+        },
+        {
+          "date": null,
+          "url": "https://www.napa.courts.ca.gov/system/files/general/rem-city-st-helena.pdf",
+          "label": "City response to R2"
+        }
+      ]
+    },
+    {
+      "systemId": "CA1010044",
+      "projectId": "1010044-001C",
+      "stage": "construction",
+      "status": "Executed State Board construction agreement amended",
+      "scope": "Water treatment plant improvements",
+      "note": "Agreement D1802002 covers the treatment plant. The State Board reported a $3,617,054 increase and a revised scheduled construction completion of June 30, 2026.",
+      "sources": [
+        {
+          "date": null,
+          "url": "https://www.waterboards.ca.gov/water_issues/programs/grants_loans/srf/docs/CWSRF-program-review.pdf",
+          "label": "Agreement register, row 1010044-001C / D1802002"
+        },
+        {
+          "date": "2025-07-01",
+          "url": "https://www.waterboards.ca.gov/board_info/agendas/2025/jul/071625_11_edrpt.pdf",
+          "label": "Drinking Water Funding Agreements Amended (May 2025)"
+        }
+      ]
+    },
+    {
+      "systemId": "CA1010044",
+      "projectId": "EDWG-1010044-002C",
+      "stage": "pending",
+      "status": "Listed scope; agreement execution unverified",
+      "scope": "Water storage tank rehabilitation",
+      "note": "Appendix B lists separate construction scope with $5,954,000 in estimated grant or principal-forgiveness project costs. Verify award, executed scope, and current completion status.",
+      "sources": [
+        {
+          "date": "2026-08-03",
+          "url": "https://www.waterboards.ca.gov/drinking_water/services/funding/documents/2026/appendix-b-dwsrf-comprehensive-list-26-27.pdf",
+          "label": "Appendix B, PDF p. 14"
+        }
+      ]
+    },
+    {
+      "systemId": "CA2410002",
+      "projectId": "2410002-003C",
+      "stage": "construction",
+      "status": "Executed construction agreement amended",
+      "scope": "New surface-water treatment plant",
+      "note": "The Board reported a $45 million SAFER grant and construction groundbreaking in 2024. A later amendment moved the scheduled construction completion to September 1, 2026.",
+      "sources": [
+        {
+          "date": "2024-05-13",
+          "url": "https://www.waterboards.ca.gov/press_room/press_releases/2024/pr20240513-dos-palos-ground-breaking.html",
+          "label": "Grant announcement and groundbreaking"
+        },
+        {
+          "date": "2026-01-06",
+          "url": "https://www.waterboards.ca.gov/board_info/agendas/2026/jan/010626-5edrpt.pdf",
+          "label": "Drinking Water Funding Agreements Amended (November 2025)"
+        }
+      ]
+    },
+    {
+      "systemId": "CA2410011",
+      "projectId": "2410011-001P",
+      "stage": "fundable",
+      "status": "Fundable planning list; application complete",
+      "scope": "Well Site Seven planning",
+      "note": "The 2025–26 grant/principal-forgiveness list shows a complete application and $297,600 estimated cost. Construction execution remains unverified.",
+      "sources": [
+        {
+          "date": null,
+          "url": "https://water.waterboards.ca.gov/drinking_water/services/funding/documents/2025/2025-26-nov-fundable-list.pdf",
+          "label": "Grant/PF Fundable List, Well Site Seven row"
+        },
+        {
+          "date": "2021-04-01",
+          "url": "https://ceqanet.lci.ca.gov/2021040019",
+          "label": "Document Description"
+        }
+      ]
+    },
+    {
+      "systemId": "CA1910160",
+      "projectId": "REVIEW-TRACT349-WRD-WELL4",
+      "stage": "construction",
+      "status": "Executed district loan; project in design",
+      "scope": "Well 4 manganese-removal treatment",
+      "note": "WRD's status report says the district executed a loan up to $4 million in February 2025. In June 2026 it described a project in design.",
+      "sources": [
+        {
+          "date": "2026-06-09",
+          "url": "https://agendas.wrd.org/OnBaseAgendaOnline/Documents/DownloadFileBytes/MEETING_OF_THE_GROUNDWATER_QUALITY_COMMITTEE_1367_Agenda_Packet_6_9_2026_11_00_00_AM.pdf?documentType=5&isAttachment=True&meetingId=1367",
+          "label": "Packet p. 26, Safe Drinking Water Program Status"
+        }
+      ]
+    },
+    {
+      "systemId": "CA1910160",
+      "projectId": "1910160-010C",
+      "stage": "fundable",
+      "status": "Emerging contaminants fundable list",
+      "scope": "Tract 349 water quality improvement",
+      "note": "The State Board fundable list shows $11,427,000 estimated for a manganese-related construction scope. Its execution and overlap with the WRD loan remain unverified.",
+      "sources": [
+        {
+          "date": "2026-08-18",
+          "url": "https://www.waterboards.ca.gov/drinking_water/services/funding/documents/2026/ec-fundable-list-26-27.pdf",
+          "label": "PDF p. 1, Tract 349 row"
+        },
+        {
+          "date": null,
+          "url": "https://files.ceqanet.lci.ca.gov/296765-1/attachment/7QUUMSUSEhic35VTbp0cZ3BNa4EtADJFfLiMSd03Q-IUI7J90GB-pHnzFuspY-V-uwzAZDZ8Ru3TzrRs0",
+          "label": "Notice of Exemption, Attachment A"
+        }
+      ]
+    },
+    {
+      "systemId": "CA1510021",
+      "projectId": "1510021-004C",
+      "stage": "construction",
+      "status": "Executed State Board construction agreement",
+      "scope": "TCP water system improvement and treatment",
+      "note": "The March 2025 executed agreement table reports $37,945,924. The State Board CEQA notice describes treatment of affected wells and water system improvements.",
+      "sources": [
+        {
+          "date": "2025-05-06",
+          "url": "https://www.waterboards.ca.gov/board_info/agendas/2025/may/050625_7_edrpt.pdf",
+          "label": "Drinking Water Funding Agreements Executed (March 2025)"
+        },
+        {
+          "date": "2025-03-24",
+          "url": "https://ceqanet.lci.ca.gov/2023010548/3",
+          "label": "Document Description, project 1510021-004C"
+        }
+      ]
+    },
+    {
+      "systemId": "CA5010008",
+      "projectId": "5010008-011C",
+      "stage": "construction",
+      "status": "Executed amended agreement; Phase IV accepted",
+      "scope": "Well 7 replacement and arsenic treatment",
+      "note": "Agreement D16-02057, executed April 25, 2017 and subsequently amended, shows $12,832,762 in project funding. The city council packet documents acceptance of final improvements in 2024.",
+      "sources": [
+        {
+          "date": null,
+          "url": "https://www.cityofhughsonca.gov/media/5031",
+          "label": "Amendment 3, agreement cover page"
+        },
+        {
+          "date": "2024-02-26",
+          "url": "https://www.cityofhughsonca.gov/media/4346",
+          "label": "Item 4.1, Resolution 2024-05"
+        },
+        {
+          "date": "2025-04-02",
+          "url": "https://www.waterboards.ca.gov/board_info/agendas/2025/apr/040225_6_edrpt.pdf",
+          "label": "Drinking Water Funding Agreements Amended (February 2025)"
+        }
+      ]
+    },
+    {
+      "systemId": "CA5010008",
+      "projectId": "EDWG-5010008-012C",
+      "stage": "fundable",
+      "status": "Fundable construction listing",
+      "scope": "Cobles Corner and County Villa consolidation",
+      "note": "Appendix B lists the receiving City of Hughson and two beneficiary systems. Listed estimate is $4,465,884. Agreement execution remains open.",
+      "sources": [
+        {
+          "date": "2026-08-03",
+          "url": "https://www.waterboards.ca.gov/drinking_water/services/funding/documents/2026/appendix-b-dwsrf-comprehensive-list-26-27.pdf",
+          "label": "Appendix B, PDF p. 11"
+        },
+        {
+          "date": "2025-10-29",
+          "url": "https://www.waterboards.ca.gov/drinking_water/services/funding/documents/2025/edwg-round-5-fundable-list.pdf",
+          "label": "p. 1, Hughson"
+        }
+      ]
+    },
+    {
+      "systemId": "CA5010008",
+      "projectId": "REVIEW-HUGHSON-REDUNDANCY",
+      "stage": "pending",
+      "status": "City staff evaluating supply alternatives",
+      "scope": "Supply redundancy and shared-filtration contingency",
+      "note": "Staff identifies a shared filtration dependency and evaluates a new well or surface-water supply option.",
+      "sources": [
+        {
+          "date": null,
+          "url": "https://www.cityofhughsonca.gov/media/6366",
+          "label": "Water Demand and System Capacity"
+        }
+      ]
+    },
+    {
+      "systemId": "CA1010028",
+      "projectId": "SCH-2024020667",
+      "stage": "construction",
+      "status": "District reports DWR and county grant funding received",
+      "scope": "New potable Well 8 and related infrastructure",
+      "note": "The district environmental study says DWR drought relief and Fresno County ARPA grants co-fund the new well and related infrastructure.",
+      "sources": [
+        {
+          "date": null,
+          "url": "https://files.ceqanet.lci.ca.gov/296023-1/attachment/KnyAyQfoQAWKru38PECWnHKzaEbe5vbQH_lsaL32q2ctvIs-LNmn0fmVwDd6ivABI8mxiHoDNkOFsKoN0",
+          "label": "p. 2-1, Project Background and Purpose"
+        },
+        {
+          "date": "2024-04-09",
+          "url": "https://ceqanet.lci.ca.gov/2024020667/2",
+          "label": "Document Description"
+        }
+      ]
+    },
+    {
+      "systemId": "CA1010028",
+      "projectId": "P84C-1010028-002C",
+      "stage": "construction",
+      "status": "Historical co-funded construction record",
+      "scope": "Arsenic compliance construction",
+      "note": "State Board 2014 active list identifies Proposition 84 and SRF co-funding. Treat as historical evidence and check present-day applicability independently.",
+      "sources": [
+        {
+          "date": "2014-03-12",
+          "url": "https://www.waterboards.ca.gov/drinking_water/services/funding/Documents/Prop84/P84%2075022%20Active%20Projects%20List%203-12-14.pdf",
+          "label": "Active Projects List, Riverdale PUD row"
+        }
+      ]
+    },
+    {
+      "systemId": "CA1010028",
+      "projectId": "1010028-001P",
+      "stage": "pending",
+      "status": "Comprehensive-list planning project",
+      "scope": "Fluoride compliance planning",
+      "note": "Appendix B separately lists $500,000 in estimated planning costs. No executed agreement was verified for this scope.",
+      "sources": [
+        {
+          "date": "2026-08-03",
+          "url": "https://www.waterboards.ca.gov/drinking_water/services/funding/documents/2026/appendix-b-dwsrf-comprehensive-list-26-27.pdf",
+          "label": "Appendix B, PDF p. 11"
+        }
+      ]
+    },
+    {
+      "systemId": "CA5410009",
+      "projectId": "5410009-009C2",
+      "stage": "construction",
+      "status": "Executed State Board construction entry",
+      "scope": "Groundwater wells, storage and distribution improvements",
+      "note": "The June 2025 executed table reports $104,797.83 for this entry and describes two new wells, changes to existing wells and associated facilities. The listed amount describes this entry.",
+      "sources": [
+        {
+          "date": "2025-08-05",
+          "url": "https://www.waterboards.ca.gov/board_info/agendas/2025/aug/080625_9_edrpt.pdf",
+          "label": "Drinking Water Funding Agreements Executed (June 2025)"
+        }
+      ]
+    },
+    {
+      "systemId": "CA5410009",
+      "projectId": "SCH-2024080045",
+      "stage": "pending",
+      "status": "Environmental scope; financing reconciliation open",
+      "scope": "TCP treatment at Wells A, 4, 5 and 6",
+      "note": "The environmental record identifies TCP treatment. Check whether the wells and facilities overlap executed construction or any other agreement.",
+      "sources": [
+        {
+          "date": "2026-04-20",
+          "url": "https://ceqanet.lci.ca.gov/2024080045/3",
+          "label": "Document Description, Well A, 4, 5, & 6 TCP Project"
+        }
+      ]
+    },
+    {
+      "systemId": "CA0610002",
+      "projectId": "0610002-002C",
+      "stage": "construction",
+      "status": "Executed State Board construction agreement amended",
+      "scope": "Well construction and upgrades, including Walnut Ranch",
+      "note": "The December 2025 amendment increased funding by $200,752 and listed April 30, 2026 as the new scheduled construction completion. City procurement records describe a production well, pilot tests, upgrades and abandonments.",
+      "sources": [
+        {
+          "date": "2026-03-03",
+          "url": "https://www.waterboards.ca.gov/board_info/agendas/2026/mar/03032026-8edrpt.pdf",
+          "label": "p. 9, agreements amended (December 2025)"
+        },
+        {
+          "date": "2025-09-02",
+          "url": "https://mccmeetings.blob.core.usgovcloudapi.net/colusaca-pubu/MEET-Packet-f5172f5bdeb5422381fe678a17987167.pdf",
+          "label": "p. 15, item 3"
         }
       ]
     }

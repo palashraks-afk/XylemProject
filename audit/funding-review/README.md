@@ -4,7 +4,9 @@ The prototype can now show a **simulated new-award shortlist alongside documente
 
 - **Track East Orosi only** reproduces the original three-system case. Four systems enter and three leave, including East Orosi itself.
 - **Track sample construction scopes** runs the comparison across six systems with documented construction funding for the shown scopes.
-- To check a separate project, add a dated source and scope as a local record. Local records stay in the browser and are labeled in the CSV. Use the checkboxes to track individual scopes.
+- To check a separate project, add its project or agreement ID, scope, status and dated source. Local records stay in the browser and are labeled in the CSV. Checkboxes track individual scopes alongside the whole-system plan.
+
+The [20-system audit](TOP_20_FINDINGS.md) extends the project evidence below. The original figures in this README describe the historical sample and its presets.
 
 ## What the sample covers
 
@@ -17,7 +19,7 @@ The app joins its preserved November 2 snapshot to **12 reviewed system IDs**, i
 | Planning support documented | Malaga, Blythe, Vierra Meadows | Check readiness and construction financing. |
 | Current project funding unverified | San Ardo and systems without a funding record | Verify the current project and funding status. |
 
-The project-level amounts describe their particular source scopes. Fuller Acres and Athal share one agreement. A system ID can have multiple projects. This prototype carries one review record per system and uses a temporary system-level screen as a proxy for reviewing the documented scope. A separate unmet need at the same system can warrant a separate project.
+The project-level amounts describe their particular source scopes. Fuller Acres and Athal share one agreement. A system ID can have multiple projects. Funding Review groups records by system and tracks each funded scope by its project or agreement ID. A separate need stays open for review. The two original presets still use their historical system-level screen to reproduce the original comparison.
 
 [State Water Board June 2 report, pp. 8, 12 and 20](https://www.waterboards.ca.gov/board_info/agendas/2026/jun/06022026-7edrpt.pdf) · [State Water Board November 4 report, pp. 8, 10 and 11](https://www.waterboards.ca.gov/board_info/agendas/2026/nov/11042026-5edrpt.pdf) · [East Orosi construction update](https://tularecounty.ca.gov/rma/news/east-orosi-water-infrastructure-groundbreaking-initiative) · [All record citations](../../app/funding-review-records.json)
 

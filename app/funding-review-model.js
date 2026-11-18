@@ -9,6 +9,8 @@
     construction: ["Construction funding documented", "Track the funded scope and verify any separate remaining need."],
     interim: ["Interim support documented", "Confirm the permanent project scope and any remaining funding gap."],
     planning: ["Planning support documented", "Check readiness, proposed construction scope and financing."],
+    fundable: ["Fundable listing", "Verify whether a funding agreement was executed."],
+    pending: ["Application or proposed scope", "Check application and agreement status."],
     unknown: ["Project funding unverified", "Verify current project scope, readiness and funding."],
   };
 
@@ -56,9 +58,21 @@
     return pool.filter((system) => chosen.has(system));
   }
 
-  function compare(systems, records, tracking, budget, reserve) {
-    const eligibleIds = new Set(records.filter((record) => record.stage === "construction").map((record) => record.systemId));
-    const excluded = new Set([...tracking].filter((id) => eligibleIds.has(id)));
+  function projectKey(record) {
+    return record.systemId + ":" + record.projectId.toUpperCase();
+  }
+
+  function groupProjects(records) {
+    const groups = new Map();
+    for (const record of records) {
+      if (!groups.has(record.systemId)) groups.set(record.systemId, []);
+      groups.get(record.systemId).push(record);
+    }
+    return groups;
+  }
+
+  function compare(systems, screenedSystemIds, budget, reserve) {
+    const excluded = new Set(screenedSystemIds);
     const pool = systems.filter((system) => !excluded.has(system.id));
     const original = choose(systems, budget, reserve);
     const screened = choose(pool, budget, reserve);
@@ -73,7 +87,7 @@
   }
 
   function summarize(selected, records) {
-    const stageById = new Map(records.map((record) => [record.systemId, record.stage]));
+    const projectsById = groupProjects(records);
     return selected.reduce((summary, system) => {
       summary.systems += 1;
       summary.small += Number(system.conn <= SMALL_MAX_CONN);
@@ -81,8 +95,9 @@
       summary.cost += system.cost;
       summary.roundedCost += rounded(system.cost);
       summary.benefit += system.benefit;
-      summary.construction += Number(stageById.get(system.id) === "construction");
-      summary.unknown += Number((stageById.get(system.id) ?? "unknown") === "unknown");
+      const projects = projectsById.get(system.id) ?? [];
+      summary.construction += Number(projects.some(({ stage }) => stage === "construction"));
+      summary.unknown += Number(!projects.some(({ stage }) => stage !== "unknown"));
       return summary;
     }, { systems: 0, small: 0, population: 0, cost: 0, roundedCost: 0, benefit: 0, construction: 0, unknown: 0 });
   }
@@ -98,15 +113,30 @@
 
   function validateLocal(record, knownIds) {
     if (!record || !knownIds.has(record.systemId) || !Object.hasOwn(stageInfo, record.stage)) return false;
-    if (!Array.isArray(record.sources)) return false;
-    const [source] = record.sources;
-    if (!source || typeof source.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(source.date)) return false;
-    const date = new Date(source.date);
-    if (Number.isNaN(date.valueOf()) || date.toISOString().slice(0, 10) !== source.date) return false;
+    if (typeof record.projectId !== "string" || !/^[a-z0-9][a-z0-9 ._/-]{0,79}$/i.test(record.projectId)) return false;
+    if (typeof record.status !== "string" || !record.status.trim() || record.status.length > 100) return false;
+    if (!Array.isArray(record.sources) || !record.sources.length) return false;
     return typeof record.scope === "string" && record.scope.trim().length > 0 && record.scope.length <= 140
       && typeof record.note === "string" && record.note.length <= 500
-      && typeof source.url === "string" && source.url.length <= 1000
-      && Boolean(safeSource(source.url));
+      && record.sources.every((source) => {
+        if (!source || typeof source.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(source.date)) return false;
+        const date = new Date(source.date);
+        return !Number.isNaN(date.valueOf()) && date.toISOString().slice(0, 10) === source.date
+          && typeof source.url === "string" && source.url.length <= 1000 && Boolean(safeSource(source.url));
+      });
+  }
+
+  function restoreLocal(saved, knownIds) {
+    if (!Array.isArray(saved)) return [];
+    return saved.flatMap((record) => {
+      if (!record) return [];
+      const project = {
+        ...record,
+        projectId: record.projectId ?? "LOCAL-LEGACY-" + record.systemId,
+        status: record.status ?? stageInfo[record.stage]?.[0],
+      };
+      return validateLocal(project, knownIds) ? [project] : [];
+    });
   }
 
   function csvLine(values) {
@@ -117,7 +147,7 @@
     }).join(",");
   }
 
-  const api = { stageInfo, prepare, compare, summarize, safeSource, validateLocal, csvLine };
+  const api = { stageInfo, prepare, compare, summarize, projectKey, groupProjects, safeSource, validateLocal, restoreLocal, csvLine };
   if (typeof module === "undefined") root.XylemFundingReview = api;
   else module.exports = api;
 })(typeof window === "undefined" ? globalThis : window);
