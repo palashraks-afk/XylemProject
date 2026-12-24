@@ -13,7 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def current_receipt():
     files = {p.relative_to(ROOT/'app').as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
-             for p in sorted((ROOT/'app').rglob('*')) if p.is_file() and p.name != 'build.json'}
+             for p in sorted((ROOT/'app').rglob('*')) if p.is_file() and p.name != 'build.json'
+             and p.relative_to(ROOT/'app').parts[0] != 'v2'}
     identifier = hashlib.sha256(json.dumps(files, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
     return {'schema': 1, 'id': identifier, 'base_commit': 'f0fa6006032f6b614276395c5628596a63b966fa',
             'snapshot_id': json.loads((ROOT/'app/data/snapshot.json').read_text())['id'], 'sha256': files}
@@ -22,6 +23,9 @@ def current_receipt():
 def verify():
     expected = json.loads((ROOT/'app/build.json').read_text())
     assert expected == current_receipt(), 'Presentation files differ; deliberately refresh the build receipt after reviewing UI changes.'
+    # V2 is an additive presentation namespace, sealed independently. Both must pass.
+    from v2_build import verify as verify_v2
+    verify_v2()
     return expected
 
 

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "legacy_build": "7ede341ee8719fdd7c04e31a2cdce417c9d8d7ee148cef0a7d3339f5096bdd3c",
+  "snapshot_id": "806032f64da14561b81c55e72179ec22f299774fa97b9b5f08c4742909f9c0bd",
+  "sha256": {
+    "atlas.css": "27b1f0e5ac2cc5301727b7ae8b1100abb261dc6803f8bed38196b7bd9e382e0e",
+    "domain.mjs": "008169b83b595e2155d154503627fb6173ba0a8385b30af899916ffd272955b2",
+    "index.html": "2debf3948e794ddd58f2fe632afa1aa3475eab5e1f5a1bb733a68fdfbe8f5acd",
+    "worker.mjs": "5dc303e46c878dcbc0007e4716e10a963725aa971e036898f1a68e3a80cabb3e",
+    "workspace.mjs": "1fb00342861baa52501e7f9e60af55c046e4bdb90738f4c59f036dcfba84116b"
+  },
+  "id": "853d453e56315551599377d1ef75f39244f24a98dd32eff7decbfa796a2aca50"
+}
