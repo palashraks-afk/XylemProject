@@ -1,0 +1,646 @@
+{
+  "version": "2026-12-30.1",
+  "docs": {
+    "dec": [
+      "2026-12-01",
+      "Board • October actions",
+      "https://www.waterboards.ca.gov/board_info/agendas/2026/dec/12012026-7edrpt.pdf",
+      "2026-10"
+    ],
+    "nov": [
+      "2026-11-04",
+      "Board • September actions",
+      "https://www.waterboards.ca.gov/board_info/agendas/2026/nov/11042026-5edrpt.pdf",
+      "2026-09"
+    ],
+    "jun": [
+      "2026-06-02",
+      "Board • April actions",
+      "https://www.waterboards.ca.gov/board_info/agendas/2026/jun/06022026-7edrpt.pdf",
+      "2026-04"
+    ],
+    "list": [
+      "2026-08-03",
+      "DWSRF • Appendix B",
+      "https://www.waterboards.ca.gov/drinking_water/services/funding/documents/2026/appendix-b-dwsrf-comprehensive-list-26-27.pdf",
+      "2026-08-03"
+    ],
+    "jul": [
+      "2025-07-01",
+      "Board • May actions",
+      "https://www.waterboards.ca.gov/board_info/agendas/2025/jul/071625_11_edrpt.pdf",
+      "2025-05"
+    ],
+    "apr": [
+      "2025-04-02",
+      "Board • February actions",
+      "https://www.waterboards.ca.gov/board_info/agendas/2025/apr/040225_6_edrpt.pdf",
+      "2025-02"
+    ],
+    "reg": [
+      "",
+      "Board • agreement register",
+      "https://www.waterboards.ca.gov/water_issues/programs/grants_loans/srf/docs/CWSRF-program-review.pdf",
+      "2019-07-30"
+    ]
+  },
+  "names": {
+    "CA1010044": "City of Huron",
+    "CA5010008": "City of Hughson",
+    "CA3600086": "Daggett CSD",
+    "CA1010042": "Malaga County Water District",
+    "CA2700728": "San Ardo Water District",
+    "CA5401003": "East Orosi CSD",
+    "CA1510001": "Arvin CSD",
+    "CA5510001": "Sonora / Jamestown",
+    "CA5510003": "Tuolumne",
+    "CA5510013": "TUD • verify ID",
+    "CA5510012": "TUD • verify ID",
+    "CA3100038": "Heather Glen",
+    "CA3110035": "Weimar Water Company",
+    "CA3210010": "Hamilton Branch CSD",
+    "CA3200150": "Hamilton Branch Mutual",
+    "CA1000299": "Three Palms MHP",
+    "CA2000544": "Hidden Lake Estates",
+    "CA5000218": "Country Villa Apartments",
+    "CA1500289": "Athal Mutual",
+    "CA1500296": "Fuller Acres Mutual",
+    "CA1510012": "Lamont PUD",
+    "CA3700924": "Lake Morena Views",
+    "CA5310001": "Weaverville CSD",
+    "CA5000033": "Cobles Corner",
+    "CA3600025": "Bar-Len",
+    "CA3600123": "Hi Desert",
+    "CA1503475": "Western Acres",
+    "CA5400714": "Sundale Union School",
+    "CA2000611": "Coarsegold Elementary",
+    "CA4900568": "Valley Ford",
+    "CA1500588": "Son Shine Properties",
+    "CA5410017": "London CSD",
+    "CA1100616": "Elk Creek CSD",
+    "CA3310003": "City of Blythe",
+    "CA2702003": "Vierra Meadows",
+    "CA1010005": "City of Firebaugh"
+  },
+  "warnings": {
+    "CA1010042": [
+      "nov",
+      12,
+      "7049-C is wastewater with no PWSID. Exclude it from drinking-water evidence. See also PDF p. 13."
+    ],
+    "CA5401003": [
+      "dec",
+      11,
+      "7029-B is marked wastewater. Do not use it to establish drinking-water funding."
+    ]
+  },
+  "dec": [
+    {
+      "source": "dec",
+      "page": 7,
+      "systems": [
+        "CA5310001"
+      ],
+      "project": "5310001-012C",
+      "workPlan": "",
+      "agreement": "",
+      "stage": "construction",
+      "event": "executed",
+      "scope": "Weaverville • treatment plant, intake, storage and distribution upgrades",
+      "amount": 19424000,
+      "kind": "package",
+      "question": "Which treatment and storage milestones remain, and has the scope changed?"
+    },
+    {
+      "source": "dec",
+      "page": 7,
+      "systems": [
+        "CA5510001",
+        "CA5510003"
+      ],
+      "project": "5510001-004C",
+      "workPlan": "",
+      "agreement": "",
+      "stage": "construction",
+      "event": "executed",
+      "scope": "Tuolumne Utilities District • service to existing homes",
+      "amount": 1700968,
+      "kind": "package",
+      "question": "Can DFA confirm Columbia and Upper Basin IDs and the homes served?",
+      "flag": "Two ID discrepancies. PDF prints CA55100013 and CA55100012. Appendix B prints CA5510013 and CA5510012. Do not auto-correct.",
+      "rawExceptions": [
+        "CA55100013",
+        "CA55100012"
+      ],
+      "also": [
+        [
+          "list",
+          10,
+          "5510001-004C • compare beneficiary field"
+        ]
+      ]
+    },
+    {
+      "source": "dec",
+      "page": 8,
+      "systems": [
+        "CA3100038",
+        "CA3110035"
+      ],
+      "project": "3110005-009P",
+      "workPlan": "",
+      "agreement": "",
+      "stage": "planning",
+      "event": "extension",
+      "scope": "Placer County Water Agency • deadline moved to Dec 31, 2026",
+      "amount": null,
+      "kind": "time only",
+      "question": "Which planning deliverables cover each system, and was the deadline met?"
+    },
+    {
+      "source": "dec",
+      "page": 8,
+      "systems": [
+        "CA3210010",
+        "CA3200150"
+      ],
+      "project": "3210010-001P",
+      "workPlan": "",
+      "agreement": "",
+      "stage": "planning",
+      "event": "extension",
+      "scope": "Hamilton Branch • planning deadline moved to Jan 1, 2028",
+      "amount": null,
+      "kind": "time only",
+      "question": "Which responsibilities belong to the district and which to the mutual?"
+    },
+    {
+      "source": "dec",
+      "page": 8,
+      "systems": [
+        "CA4900568"
+      ],
+      "project": "4900568-001C",
+      "workPlan": "",
+      "agreement": "",
+      "stage": "construction",
+      "event": "extension",
+      "scope": "Valley Ford • revised construction date Mar 31, 2028",
+      "amount": null,
+      "kind": "time only",
+      "question": "What scope is under construction, and is interim support still needed?"
+    },
+    {
+      "source": "dec",
+      "page": 8,
+      "systems": [
+        "CA2000611"
+      ],
+      "project": "EDWG-2000611-001C",
+      "workPlan": "",
+      "agreement": "",
+      "stage": "construction",
+      "event": "increase",
+      "scope": "Coarsegold Elementary • revised construction date Mar 1, 2028",
+      "amount": 5934260,
+      "kind": "revised total",
+      "question": "Does the revised scope cover all school facilities?",
+      "prior": 2320000
+    },
+    {
+      "source": "dec",
+      "page": 11,
+      "systems": [
+        "CA1000299"
+      ],
+      "project": "",
+      "workPlan": "5749-F",
+      "agreement": "",
+      "stage": "TA",
+      "event": "amendment",
+      "scope": "Three Palms • full planning by Self-Help Enterprises",
+      "amount": 148738,
+      "kind": "work plan total",
+      "question": "Which entity now holds the work plan?",
+      "change": 5070,
+      "flag": "Report marks the system deactivated. Confirm successor before outreach."
+    },
+    {
+      "source": "dec",
+      "page": 11,
+      "systems": [
+        "CA1010005"
+      ],
+      "project": "",
+      "workPlan": "5910-H",
+      "agreement": "",
+      "stage": "TA",
+      "event": "amendment",
+      "scope": "Firebaugh • full planning by Self-Help Enterprises",
+      "amount": 221335,
+      "kind": "work plan total",
+      "question": "What planning milestone remains before a construction application?",
+      "change": 0
+    },
+    {
+      "source": "dec",
+      "page": 11,
+      "systems": [
+        "CA5000033",
+        "CA5000218",
+        "CA5010008"
+      ],
+      "project": "",
+      "workPlan": "6070-F",
+      "agreement": "",
+      "stage": "TA",
+      "event": "amendment",
+      "scope": "Self-Help Enterprises • construction agreement assistance and water loss study",
+      "amount": 381293,
+      "kind": "work plan total",
+      "question": "Is a separate construction agreement signed, and which connections does it cover?",
+      "change": 74430,
+      "flag": "Shared assistance only. Confirm County Villa vs Country Villa against Appendix B."
+    },
+    {
+      "source": "dec",
+      "page": 11,
+      "systems": [
+        "CA3600025",
+        "CA3600123"
+      ],
+      "project": "",
+      "workPlan": "7012-B",
+      "agreement": "",
+      "stage": "TA",
+      "event": "amendment",
+      "scope": "NV5 • consolidation planning for Bar-Len and Hi Desert",
+      "amount": 240293,
+      "kind": "work plan total",
+      "question": "Is this an amendment or a new work plan? Request the signed version.",
+      "flag": "Type says amendment. Amount cell says new work plan."
+    },
+    {
+      "source": "dec",
+      "page": 12,
+      "systems": [
+        "CA1503475"
+      ],
+      "project": "",
+      "workPlan": "7296-B",
+      "agreement": "",
+      "stage": "TA",
+      "event": "amendment",
+      "scope": "Western Acres • test well and planning application",
+      "amount": 656526,
+      "kind": "work plan total",
+      "question": "Is the test well complete, and what work remains before financing?",
+      "change": 72786
+    },
+    {
+      "source": "dec",
+      "page": 12,
+      "systems": [
+        "CA5400714"
+      ],
+      "project": "",
+      "workPlan": "7399-A",
+      "agreement": "",
+      "stage": "TA",
+      "event": "new",
+      "scope": "Sundale Union • RCAC feasibility study",
+      "amount": 591502,
+      "kind": "work plan total",
+      "question": "Which version established the baseline for the reported increase?",
+      "change": 171227,
+      "flag": "Marked new but reports an increase. Verify the prior version."
+    }
+  ],
+  "extra": [
+    {
+      "source": "jul",
+      "page": 9,
+      "systems": [
+        "CA1010044"
+      ],
+      "project": "1010044-001C",
+      "workPlan": "",
+      "agreement": "D1802002",
+      "stage": "construction",
+      "event": "increase",
+      "scope": "Treatment plant improvements • revised construction date Jun 30, 2026",
+      "amount": 3617054,
+      "kind": "increase only",
+      "question": "Has the city accepted the improvements, or is there a later amendment?",
+      "also": [
+        [
+          "reg",
+          128,
+          "1010044-001C / D1802002 • executed Jul 30, 2019"
+        ]
+      ],
+      "flag": "Historical agreement. The scheduled date does not confirm completion."
+    },
+    {
+      "source": "list",
+      "page": 14,
+      "systems": [
+        "CA1010044"
+      ],
+      "project": "EDWG-1010044-002C",
+      "workPlan": "",
+      "agreement": "",
+      "stage": "construction",
+      "event": "listed",
+      "scope": "Water storage tank rehabilitation",
+      "amount": 5954000,
+      "kind": "estimate",
+      "question": "Has a tank agreement been executed? Request its number, scope and latest amendment."
+    },
+    {
+      "source": "apr",
+      "page": 8,
+      "systems": [
+        "CA5010008"
+      ],
+      "project": "5010008-011C",
+      "workPlan": "",
+      "agreement": "",
+      "stage": "construction",
+      "event": "amendment",
+      "scope": "Well 7 replacement and arsenic treatment • final draw request extended to Dec 31, 2025",
+      "amount": null,
+      "kind": "date only",
+      "question": "Was the final draw approved, and is the well in service?"
+    },
+    {
+      "source": "list",
+      "page": 11,
+      "systems": [
+        "CA5010008",
+        "CA5000033",
+        "CA5000218"
+      ],
+      "project": "EDWG-5010008-012C",
+      "workPlan": "",
+      "agreement": "",
+      "stage": "construction",
+      "event": "listed",
+      "scope": "Hughson consolidation with Cobles Corner and County Villa",
+      "amount": 4465884,
+      "kind": "estimate",
+      "question": "Which systems have signed on, and is the construction agreement executed?",
+      "flag": "Check Country Villa spelling and beneficiary IDs against 6070-F. The TA plan is separate."
+    },
+    {
+      "source": "jun",
+      "page": 10,
+      "systems": [
+        "CA1510012",
+        "CA1500296",
+        "CA1500289"
+      ],
+      "project": "EDWG-1510012-010C",
+      "workPlan": "",
+      "agreement": "",
+      "stage": "construction",
+      "event": "executed",
+      "scope": "Fuller Acres and Athal consolidation into Lamont",
+      "amount": 24507702,
+      "kind": "package",
+      "question": "Which connections are complete in each community? Are any households outside this scope?"
+    },
+    {
+      "source": "jun",
+      "page": 10,
+      "systems": [
+        "CA1510001",
+        "CA1500588"
+      ],
+      "project": "EDWG-1510001-002C",
+      "workPlan": "",
+      "agreement": "",
+      "stage": "construction",
+      "event": "executed",
+      "scope": "Son Shine Properties consolidation into Arvin",
+      "amount": 16000000,
+      "kind": "package",
+      "question": "Which households are connected, and what interim service remains?"
+    },
+    {
+      "source": "jun",
+      "page": 10,
+      "systems": [
+        "CA2000544"
+      ],
+      "project": "EDWG-2000544-003C",
+      "workPlan": "",
+      "agreement": "",
+      "stage": "construction",
+      "event": "executed",
+      "scope": "Hidden Lake Estates • surface water treatment plant",
+      "amount": 9563510,
+      "kind": "package",
+      "question": "Is the plant commissioned and meeting capacity requirements?"
+    },
+    {
+      "source": "jun",
+      "page": 10,
+      "systems": [
+        "CA3700924"
+      ],
+      "project": "D2517016",
+      "workPlan": "",
+      "agreement": "",
+      "stage": "interim",
+      "event": "executed",
+      "scope": "Bottled water purchases and deliveries",
+      "amount": 368496,
+      "kind": "package",
+      "question": "When do deliveries end, and what permanent solution is planned?"
+    },
+    {
+      "source": "dec",
+      "page": 9,
+      "systems": [
+        "CA3700924"
+      ],
+      "project": "",
+      "workPlan": "1007-B",
+      "agreement": "",
+      "stage": "administrator",
+      "event": "amendment",
+      "scope": "Administrator services continued",
+      "amount": 773937,
+      "kind": "work plan total",
+      "question": "What milestones remain under the administrator work plan?"
+    },
+    {
+      "source": "dec",
+      "page": 10,
+      "systems": [
+        "CA3700924"
+      ],
+      "project": "D2417012",
+      "workPlan": "",
+      "agreement": "",
+      "stage": "operations",
+      "event": "extension",
+      "scope": "Operations assistance extended during administration",
+      "amount": null,
+      "kind": "time only",
+      "question": "What is the new assistance end date?"
+    },
+    {
+      "source": "jun",
+      "page": 14,
+      "systems": [
+        "CA3600086"
+      ],
+      "project": "D2517009",
+      "workPlan": "",
+      "agreement": "",
+      "stage": "operations",
+      "event": "executed",
+      "scope": "Partial operations support during administration",
+      "amount": 337880,
+      "kind": "package",
+      "question": "Which operating costs remain outside this agreement?",
+      "also": [
+        [
+          "jun",
+          9,
+          "D2517009 • three years of operations support"
+        ]
+      ],
+      "flag": "Partial support. Both tables refer to one agreement."
+    },
+    {
+      "source": "nov",
+      "page": 12,
+      "systems": [
+        "CA3600086"
+      ],
+      "project": "",
+      "workPlan": "6923-C",
+      "agreement": "",
+      "stage": "TA",
+      "event": "amendment",
+      "scope": "RCAC • bottled water grant administration",
+      "amount": 41949,
+      "kind": "work plan total",
+      "question": "Who pays for deliveries and what is the permanent project?",
+      "change": 0
+    },
+    {
+      "source": "nov",
+      "page": 10,
+      "systems": [
+        "CA5410017"
+      ],
+      "project": "5410017-003C",
+      "workPlan": "",
+      "agreement": "",
+      "stage": "construction",
+      "event": "increase",
+      "scope": "London • revised construction date Nov 30, 2027",
+      "amount": 10514221,
+      "kind": "revised total",
+      "question": "What work was added in the amendment?",
+      "prior": 4974655
+    },
+    {
+      "source": "nov",
+      "page": 10,
+      "systems": [
+        "CA1100616"
+      ],
+      "project": "EDWG-1100616-001C",
+      "workPlan": "",
+      "agreement": "",
+      "stage": "construction",
+      "event": "extension",
+      "scope": "Elk Creek • construction date moved to Apr 1, 2029",
+      "amount": null,
+      "kind": "time only",
+      "question": "Are interim supplies needed during the extension?"
+    },
+    {
+      "source": "nov",
+      "page": 13,
+      "systems": [
+        "CA3310003"
+      ],
+      "project": "",
+      "workPlan": "7275-B",
+      "agreement": "",
+      "stage": "TA",
+      "event": "amendment",
+      "scope": "Blythe • full planning by RCAC",
+      "amount": 332595,
+      "kind": "work plan total",
+      "question": "Has the planning work led to a construction application?",
+      "change": 39050
+    },
+    {
+      "source": "nov",
+      "page": 13,
+      "systems": [
+        "CA2702003"
+      ],
+      "project": "",
+      "workPlan": "7087-D",
+      "agreement": "",
+      "stage": "TA",
+      "event": "amendment",
+      "scope": "Vierra Meadows • near- and long-term feasibility",
+      "amount": 618431,
+      "kind": "work plan total",
+      "question": "Which alternative is proceeding to design?",
+      "change": 244884
+    },
+    {
+      "source": "list",
+      "page": 10,
+      "systems": [
+        "CA5510001",
+        "CA5510003",
+        "CA5510013",
+        "CA5510012"
+      ],
+      "project": "5510001-004C",
+      "workPlan": "",
+      "agreement": "",
+      "stage": "construction",
+      "event": "listed",
+      "scope": "Tuolumne ditch conversion • estimated cost before October execution",
+      "amount": 1700968,
+      "kind": "estimate",
+      "question": "Which IDs did the signed agreement actually name?",
+      "flag": "October PDF p. 7 prints two different IDs. Do not apply its execution to the disputed IDs.",
+      "also": [
+        [
+          "dec",
+          7,
+          "5510001-004C • compare beneficiary field"
+        ]
+      ]
+    },
+    {
+      "source": "list",
+      "page": 10,
+      "systems": [
+        "CA3110035"
+      ],
+      "project": "3110005-010P",
+      "workPlan": "",
+      "agreement": "",
+      "stage": "planning",
+      "event": "listed",
+      "scope": "Weimar pipeline planning",
+      "amount": 2000000,
+      "kind": "estimate",
+      "question": "How does this scope differ from 3110005-009P?"
+    }
+  ]
+}
