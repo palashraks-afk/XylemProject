@@ -1,0 +1,22 @@
+printed_id,beneficiary,reference,stage,event,pdf_page,amount_usd,exception
+CA5310001,Weaverville CSD,5310001-012C,construction,executed,7,19424000,
+CA5510001,Sonora / Jamestown,5510001-004C,construction,executed,7,1700968,
+CA5510003,Tuolumne,5510001-004C,construction,executed,7,1700968,
+CA55100013,Columbia,5510001-004C,construction,executed,7,1700968,malformed
+CA55100012,Upper Basin,5510001-004C,construction,executed,7,1700968,malformed
+CA3100038,Heather Glen,3110005-009P,planning,extension,8,,
+CA3110035,Weimar,3110005-009P,planning,extension,8,,
+CA3210010,Hamilton Branch CSD,3210010-001P,planning,extension,8,,
+CA3200150,Hamilton Branch Mutual,3210010-001P,planning,extension,8,,
+CA4900568,Valley Ford,4900568-001C,construction,extension,8,,
+CA2000611,Coarsegold Elementary,EDWG-2000611-001C,construction,increase,8,5934260,
+CA1000299,Three Palms,5749-F,TA,amendment,11,148738,
+CA1010005,Firebaugh,5910-H,TA,amendment,11,221335,
+CA5000033,Cobles Corner,6070-F,TA,amendment,11,381293,
+CA5000218,Country Villa,6070-F,TA,amendment,11,381293,
+CA5010008,Hughson,6070-F,TA,amendment,11,381293,demo
+CA3600025,Bar-Len,7012-B,TA,amendment,11,240293,
+CA3600123,Hi Desert,7012-B,TA,amendment,11,240293,
+CA5401003,East Orosi,7029-B,TA,amendment,11,279417,wastewater-demo
+CA1503475,Western Acres,7296-B,TA,amendment,12,656526,
+CA5400714,Sundale Union,7399-A,TA,new,12,591502,
