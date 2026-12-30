@@ -15,7 +15,10 @@ for(const [dir,manifest] of [['app','build'],['app/data','snapshot']]){
   for(const [file,digest] of Object.entries(receipt.sha256))
     assert.equal(crypto.createHash('sha256').update(fs.readFileSync(dir+'/'+file)).digest('hex'),digest,file);
 }
-console.log('Historical app and data hashes match');
+for(const [file,hash] of Object.entries(JSON.parse(fs.readFileSync('review/manifest.json')))){
+  assert.equal(crypto.createHash('sha256').update(fs.readFileSync('review/'+file)).digest('hex'),hash,file);
+}
+console.log('Historical app, review evidence and data hashes match');
 console.log(run('tests/snapshot_parity.js'));
 console.log(run('--test',...fs.readdirSync('tests').filter(f=>f.endsWith('.test.cjs')).map(f=>'tests/'+f),'review/regression.mjs'));
 const study=JSON.parse(run('audit/three-system-case-study/reproduce.cjs'));

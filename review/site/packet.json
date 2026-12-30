@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-30.1",
+  "version": "2026-12-30.2",
   "docs": {
     "dec": [
       "2026-12-01",
@@ -42,6 +42,42 @@
       "Board • agreement register",
       "https://www.waterboards.ca.gov/water_issues/programs/grants_loans/srf/docs/CWSRF-program-review.pdf",
       "2019-07-30"
+    ],
+    "m2": [
+      "2026-02-03",
+      "Board • December actions",
+      "https://www.waterboards.ca.gov/board_info/agendas/2026/feb/02032026-10edrpt.pdf",
+      "2025-12"
+    ],
+    "m3": [
+      "2026-03-03",
+      "Board • January actions",
+      "https://www.waterboards.ca.gov/board_info/agendas/2026/mar/03032026-8edrpt.pdf",
+      "2026-01"
+    ],
+    "m4": [
+      "2026-04-07",
+      "Board • February actions",
+      "https://www.waterboards.ca.gov/board_info/agendas/2026/apr/04072026-9edrpt.pdf",
+      "2026-02"
+    ],
+    "m5": [
+      "2026-05-05",
+      "Board • March actions",
+      "https://www.waterboards.ca.gov/board_info/agendas/2026/may/05052026-6edrpt.pdf",
+      "2026-03"
+    ],
+    "m7": [
+      "2026-07-07",
+      "Board • May actions",
+      "https://www.waterboards.ca.gov/board_info/agendas/2026/jul/07072026-8edrpt.pdf",
+      "2026-05"
+    ],
+    "ec": [
+      "2026-12-18",
+      "Emerging contaminants • fundable list",
+      "https://www.waterboards.ca.gov/drinking_water/services/funding/documents/2026/ec-fundable-list-26-27.pdf",
+      "2026-12-01"
     ]
   },
   "names": {
@@ -80,7 +116,21 @@
     "CA1100616": "Elk Creek CSD",
     "CA3310003": "City of Blythe",
     "CA2702003": "Vierra Meadows",
-    "CA1010005": "City of Firebaugh"
+    "CA1010005": "City of Firebaugh",
+    "CA0310022": "Jackson Valley Irrigation District",
+    "CA1010018": "City of Kerman",
+    "CA1500475": "Krista Mutual",
+    "CA1510051": "Lebec County Water District",
+    "CA2710020": "Pajaro",
+    "CA3301107": "Carver Tract Mutual",
+    "CA3310001": "Coachella Valley Water District",
+    "CA3310007": "City of Coachella",
+    "CA3310020": "Indio Water Authority",
+    "CA3710026": "Valley Center MWD",
+    "CA4100582": "County Service Area 11",
+    "CA4210011": "Santa Maria",
+    "CA5601122": "Tico Mutual",
+    "CA5610022": "Ventura River Water District"
   },
   "warnings": {
     "CA1010042": [
@@ -641,6 +691,266 @@
       "amount": 2000000,
       "kind": "estimate",
       "question": "How does this scope differ from 3110005-009P?"
+    },
+    {
+      "source": "m3",
+      "page": 11,
+      "systems": [
+        "CA0300037",
+        "CA0310020",
+        "CA0310022"
+      ],
+      "project": "0300037-002C",
+      "workPlan": "",
+      "agreement": "",
+      "stage": "construction",
+      "event": "extension",
+      "scope": "Lake Amador, The Oaks and Jackson Valley • construction extended to Mar 1, 2027",
+      "amount": null,
+      "kind": "time only",
+      "question": "Does this agreement include the separate Ione Band improvement area? Verify service boundaries."
+    },
+    {
+      "source": "m2",
+      "page": 14,
+      "systems": [
+        "CA1000248",
+        "CA1010018"
+      ],
+      "project": "1000248-002C",
+      "workPlan": "",
+      "agreement": "",
+      "stage": "construction",
+      "event": "extension",
+      "scope": "Double L and Kerman • construction extended to Dec 31, 2025",
+      "amount": null,
+      "kind": "time only",
+      "question": "Is the work complete? Does the scope address chromium treatment?"
+    },
+    {
+      "source": "m3",
+      "page": 12,
+      "systems": [
+        "CA1510051",
+        "CA1503140",
+        "CA1500475"
+      ],
+      "project": "1510051-001C",
+      "workPlan": "",
+      "agreement": "",
+      "stage": "construction",
+      "event": "extension",
+      "scope": "Lebec, Frazier Mountain High and Krista • construction extended to Jul 31, 2027",
+      "amount": null,
+      "kind": "time only",
+      "question": "Which fluoride work, if any, is included in this agreement?"
+    },
+    {
+      "source": "m5",
+      "page": 12,
+      "systems": [
+        "CA2700771",
+        "CA2700773",
+        "CA2710020"
+      ],
+      "project": "EDWG-2710020-001C",
+      "workPlan": "",
+      "agreement": "",
+      "stage": "construction",
+      "event": "executed",
+      "scope": "Pajaro consolidation • includes Phase 2 design for the extension to domestic wells",
+      "amount": 33528245,
+      "kind": "package",
+      "question": "Does a signed agreement also cover building the Phase 2 extension?",
+      "flag": "Design is included. Check for overlapping design costs before interpreting the Phase 2 listing."
+    },
+    {
+      "source": "m7",
+      "page": 11,
+      "systems": [
+        "CA3301107",
+        "CA3310020"
+      ],
+      "project": "EDWG-3301107-001C",
+      "workPlan": "",
+      "agreement": "",
+      "stage": "construction",
+      "event": "executed",
+      "scope": "Carver Tract distribution consolidation with Indio",
+      "amount": 14422356,
+      "kind": "package",
+      "question": "Does the signed service boundary include Riverdale Estates? Check the list ID against the project title.",
+      "flag": "December row 100 also names this beneficiary pair but describes Riverdale Estates. Reconcile before relying on the match."
+    },
+    {
+      "source": "m3",
+      "page": 12,
+      "systems": [
+        "CA3310001",
+        "CA3301151",
+        "CA3301209",
+        "CA3303063",
+        "CA3303054",
+        "CA3301717",
+        "CA3303106",
+        "CA3302099",
+        "CA3301128"
+      ],
+      "project": "3310001-015C",
+      "workPlan": "",
+      "agreement": "",
+      "stage": "construction",
+      "event": "extension",
+      "scope": "Coachella Valley and eight systems • construction extended to Dec 31, 2028",
+      "amount": null,
+      "kind": "time only",
+      "question": "Which service areas overlap the Avenue 76 or Pierce Street listings?"
+    },
+    {
+      "source": "m7",
+      "page": 14,
+      "systems": [
+        "CA3310001",
+        "CA3301380",
+        "CA3303048",
+        "CA3303111"
+      ],
+      "project": "3310001-014C",
+      "workPlan": "",
+      "agreement": "",
+      "stage": "construction",
+      "event": "increase",
+      "scope": "Coachella Valley and three systems • construction extended to Dec 31, 2028",
+      "amount": 25726298,
+      "kind": "revised total",
+      "question": "Which connections does this amendment cover?",
+      "prior": 23439658
+    },
+    {
+      "source": "m4",
+      "page": 12,
+      "systems": [
+        "CA3310007",
+        "CA3301990"
+      ],
+      "project": "3310007-003C",
+      "workPlan": "",
+      "agreement": "",
+      "stage": "construction",
+      "event": "budget amendment",
+      "scope": "Coachella and Amezcua-Garcia • construction date revised to Jun 30, 2026",
+      "amount": null,
+      "kind": "no figure",
+      "question": "Is chromium treatment included, and what is the latest completion record?"
+    },
+    {
+      "source": "m2",
+      "page": 28,
+      "systems": [
+        "CA3710026"
+      ],
+      "project": "3710026-004C",
+      "workPlan": "",
+      "agreement": "",
+      "stage": "construction",
+      "event": "executed",
+      "scope": "Valley Center • Old Castle Road waterline replacement",
+      "amount": 5525000,
+      "kind": "package",
+      "question": "Is Lake Wohlford under a separate contract?"
+    },
+    {
+      "source": "m3",
+      "page": 13,
+      "systems": [
+        "CA4100513",
+        "CA4100582"
+      ],
+      "project": "EDWG-4100582-001C",
+      "workPlan": "",
+      "agreement": "",
+      "stage": "construction",
+      "event": "extension",
+      "scope": "Pescadero High and CSA 11 • construction extended to Dec 31, 2028",
+      "amount": null,
+      "kind": "time only",
+      "question": "Does this include Puente housing connections?"
+    },
+    {
+      "source": "m3",
+      "page": 11,
+      "systems": [
+        "CA4200833",
+        "CA4210011"
+      ],
+      "project": "4200833-001C",
+      "workPlan": "",
+      "agreement": "",
+      "stage": "construction",
+      "event": "executed",
+      "scope": "Bonita Elementary connection to Santa Maria and tank work",
+      "amount": 2349000,
+      "kind": "package",
+      "question": "Does Ray Water Company have a separate agreement?"
+    },
+    {
+      "source": "m4",
+      "page": 13,
+      "systems": [
+        "CA5610022",
+        "CA5601122"
+      ],
+      "project": "EDWG-5610022-001C",
+      "workPlan": "",
+      "agreement": "",
+      "stage": "construction",
+      "event": "extension",
+      "scope": "Ventura River and Tico • project extended to Nov 28, 2028",
+      "amount": null,
+      "kind": "time only",
+      "question": "What is the relationship to the 2023 Water Projects listing?"
     }
-  ]
+  ],
+  "ec": {
+    "4000649-001P": {
+      "page": 1,
+      "estimate": 886400
+    },
+    "4000670-001P": {
+      "page": 1,
+      "estimate": 560128
+    },
+    "1910108-001C": {
+      "page": 1,
+      "estimate": 4205000
+    },
+    "1910160-010C": {
+      "page": 1,
+      "estimate": 11427000
+    },
+    "2410001-001C": {
+      "page": 1,
+      "estimate": 3397260
+    },
+    "2410010-002C": {
+      "page": 1,
+      "estimate": 6609552
+    },
+    "2710013-001C": {
+      "page": 2,
+      "estimate": 28000000
+    },
+    "2710020-002C": {
+      "page": 2,
+      "estimate": 24000000
+    },
+    "3710009-001C": {
+      "page": 2,
+      "estimate": 2220000
+    },
+    "5400641-003C": {
+      "page": 1,
+      "estimate": 3200000
+    }
+  }
 }

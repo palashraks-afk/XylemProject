@@ -1,3 +1,15 @@
+# EquiFlow | Drinking-water follow-up
+
+**Start here.** Run `node review/check.mjs` with Node 24, then open [the local review](http://127.0.0.1:8897/).
+Bring a list of California system IDs, check each scope against dated public records and export the remaining questions.
+This is a preliminary evaluation. The evidence packet is incomplete and cannot establish present eligibility or service.
+
+[Reproduce and use the demo](review/README.md) | [Evidence and errors](review/EVIDENCE.md) | [Practitioner brief](review/PILOT.md)
+
+The historical planner below is an optional research archive. Its original funding labels include a wastewater mismatch for Malaga. Use the new review for drinking-water follow-up. Prior release and publication instructions below describe earlier work only.
+
+---
+
 # Xylem
 
 **A California water-funding planning prototype. Choose a budget and equity rules to explore which Failing and At-Risk systems an allocation model selects.** Reach and costs are modeled; selected systems' populations are not measured intervention benefit.

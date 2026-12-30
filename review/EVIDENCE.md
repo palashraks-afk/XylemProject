@@ -1,0 +1,77 @@
+# EquiFlow evidence and errors | December 30, 2026
+
+**Verdict — needs more evidence.** The strongest use is preparing questions for a technical assistance (TA) provider's next calls. A reviewer can see a past agreement and a different scope together. The pilot has no reliable way to determine how much of that second scope is still needed. No one has demonstrated a time or error advantage over a competent spreadsheet user.
+
+## What changed the decision
+
+**Pajaro, CA2710020.** The [May report, PDF p. 12](https://www.waterboards.ca.gov/board_info/agendas/2026/may/05052026-6edrpt.pdf#page=12) records $33,528,245 under EDWG-2710020-001C, including Phase 2 design. Project 2710020-002C appears in [December 23 workbook](sources/combined.xlsx) row 99 with a $24M estimate and grant/PF fundable flag No. It also appears on the [emerging contaminants fundable list, PDF p. 2](https://www.waterboards.ca.gov/drinking_water/services/funding/documents/2026/ec-fundable-list-26-27.pdf#page=2). Ask which signed scope covers construction of the extension to domestic wells. Adding the figures or declaring a $24M shortfall would be wrong. This is the best test of whether the handoff helps.
+
+**Huron, CA1010044.** Agreement D1802002 for 1010044-001C is in the [register, PDF p. 128](https://www.waterboards.ca.gov/water_issues/programs/grants_loans/srf/docs/CWSRF-program-review.pdf#page=128). [July 2025, PDF p. 9](https://www.waterboards.ca.gov/board_info/agendas/2025/jul/071625_11_edrpt.pdf#page=9) documents a $3,617,054 increase and a revised schedule. The tank project EDWG-1010044-002C remains a separate comprehensive listing in December row 139. Ask for the latest completion record and a tank agreement. The historical example survives this check.
+
+**Daggett, CA3600086.** [June, PDF pp. 9 and 14](https://www.waterboards.ca.gov/board_info/agendas/2026/jun/06022026-7edrpt.pdf#page=14) describes the same $337,880 D2517009 operations support twice, explicitly partial. [November, PDF p. 12](https://www.waterboards.ca.gov/board_info/agendas/2026/nov/11042026-5edrpt.pdf#page=12) lists 6923-C as $41,949 in TA for grant administration. December row 50 adds EDWG-3610043-001C, a $16M consolidation estimate with Golden State as applicant. The old interim-only summary is incomplete. Verify execution and which service costs remain before consolidation.
+
+**Corrections to legacy readings.** November PDF pp. 12–13 explicitly classify Malaga 7049-C as wastewater without a PWSID. The original drinking-water match is unsupported. [December p. 11](https://www.waterboards.ca.gov/board_info/agendas/2026/dec/12012026-7edrpt.pdf#page=11) also labels East Orosi 7029-B wastewater despite a PWSID. Neither is a drinking-water match. The [Board's construction approval](https://www.waterboards.ca.gov/press_room/press_releases/2026/pr20260227-east-orosi-consolidation-order.html) and [county construction start](https://tularecounty.ca.gov/rma/news/east-orosi-water-infrastructure-groundbreaking-initiative) still support the historical East Orosi case. Those narrative sources are outside the automatic ID table. San Ardo has no established current scope in this packet. Riverdale 1010028-001P changed from the older $500k planning entry to a $1,505,000 FY 26/27 fundable estimate in row 18. These are spot checks, not a recertification of the 32 legacy systems.
+
+## User selection and source boundaries
+
+| Possible user | Recurring work and existing evidence | Incremental value to test |
+|---|---|---|
+| SAFER engagement staff | [Snapshot, p. 1](https://www.waterboards.ca.gov/drinking_water/certlic/drinkingwater/docs/2024/snapshot-data-sources.pdf) already joins DDW engagement, consolidation, administrator, beneficiary funding, TA and interim CAA information by system. | Drop another lookup dashboard. A cross-system handoff might help, but staff also have internal records. |
+| Division of Financial Assistance (DFA) staff | Review package completeness, coordinate approvals and monitor work plans. [AppSTAT](https://public.waterboards.ca.gov/dfaAppSTAT/) shows incomplete, received and reviewed applications, updated by month end. [TA guidelines](https://www.waterboards.ca.gov/safer/docs/2026/SAFER-agm-handbook-2026.pdf#page=113) describe work plans and oversight. | A discrepancy log might help. Public data are insufficient for underwriting, eligibility or award selection. |
+| TA project manager | [Self-Help Enterprises](https://www.selfhelpenterprises.org/programs/community-development/safe-drinking-water/) helps boards assess needs and apply for and administer financing. [Table J-4](https://www.waterboards.ca.gov/water_issues/programs/grants_loans/sustainable_water_solutions/docs/2026/final_fy2026-27_fep_appendices.pdf) lists 92 active work plans at June 30. | **Selected.** Before calls, reconcile a portfolio of IDs against dated scope records, retain disagreements and export a question per scope. Actual tool use and frequency require observation. |
+| Tulare County administrator | [East Orosi administration](https://tularecounty.ca.gov/rma/public-works/water/east-orosi) involves drinking-water administration and separate sewer work. County updates document implementation. | A public cross-check could separate programs for a briefing. The county's own contracts are stronger for delivery status. |
+
+The Board documents varying refresh rates and whole-package amounts in the Snapshot. A [2023 presentation](https://www.waterboards.ca.gov/safer/docs/2023/agm4.pdf#page=23) described quarterly updates. No current uniform refresh or latest live extract verified. The [SAFER dashboard](https://www.waterboards.ca.gov/drinking_water/certlic/drinkingwater/saferdashboard.html) describes daily failing updates and quarterly other risk updates, but its landing text references 2025. Risk status cannot establish project phase. AppSTAT excludes applicants with agreements. No per-applicant results, internal files, or signed exhibits were obtained. Absence never means unfunded.
+
+[Final 2026–27 expenditure plan](https://waterboards.ca.gov/water_issues/programs/grants_loans/sustainable_water_solutions/docs/2026/final_fy2026-27_fep.pdf) considers solution type, size, economic conditions and SAFER status. [IUP, PDF pp. 21–22](https://www.waterboards.ca.gov/drinking_water/services/funding/documents/2026/2026-27-dwsrf-iup.pdf#page=21) and [grant criteria](https://www.waterboards.ca.gov/drinking_water/services/funding/documents/2026/26-27-iup-dw-grant-fact-sheet.pdf) distinguish demand, anticipated assistance, planning and construction. Final execution depends on review. [Published lists](https://www.waterboards.ca.gov/drinking_water/services/funding/SRF.html) can change. The combined workbook is dated Dec 23, the EC update Dec 18, with a Dec 1 completeness cutoff. Ten checked EC cross-references use exact project numbers. Other programs and unmatched EC entries are outside this import.
+
+[Executive Director reports](https://www.waterboards.ca.gov/board_info/exec_dir_rpts/) are event summaries. December 1 reports October activity. Approval amounts, changes, dates and work plans are separate observations. Reported project numbers stay in that field even if they look like contract numbers. The [DFA compilation](https://www.waterboards.ca.gov/water_issues/programs/grants_loans/) covers assistance since July 2019 but [its Description sheet](sources/assistance.xlsx) dates it to September 2024. All 146 planning, 366 construction, 1,120 TA and 144 interim records lack a beneficiary ID column. None were automatically attached. Construction rows 4 and 220 illustrate successive Huron figures. Recipient name alone would be a weak key.
+
+## Preliminary audit | one reviewer
+
+[Protocol](PROTOCOL.md) and join logic committed before December table inspection. [Reference CSV](reference.csv) transcribed from rendered PDF pages before the separate structured pass. Two execution rows, four amendments, first six amendment work-plan blocks and one new plan. Use the work-plan type column for the mixed table and count merged blocks once. Exclude the Hughson demo link within 6070-F and the East Orosi wastewater row without replacement. The same reviewer did both passes. There was no independent ground truth, no automated PDF extraction and no timed human comparison. Stage is reported event class, with P/C project family where applicable, not adjudicated present status.
+
+| Measure | Direct source + worksheet | Project-number stem | Explicit beneficiary ID |
+|---|---|---|---|
+| Correct / returned | Reference only | 5/5 | 17/17 |
+| Retrieved / 17 usable links | 17 keyed | 5/17 | 17/17 |
+| Missed / false | Unmeasured | 12 / 0 | 0 / 0 |
+| Stage and event / matched | Reference only | 5/5 | 17/17 |
+| PDF, page, identifier and amount / matched | Reference only | 5/5 | 17/17 |
+| No link / 23 input IDs | 6 packet gaps | 18/23 | 6/23 |
+| Including two malformed beneficiary slots | 19 slots | 5/19 | 17/19 |
+
+Wilson 95% descriptive intervals: 17/17 gives 81.6–100%, 5/5 gives 56.6–100%, 5/17 gives 13.3–53.1%, 17/19 gives 68.6–97.1%. Shared rows are dependent and this small sample is purposive. Both algorithms receive the same manually keyed stages and references. The test measures preservation and linking. A careful spreadsheet split on the same explicit IDs can do this too. No estimate of practitioner accuracy or labor saved follows.
+
+[Individual misses, six probes, exceptions and denominators](results.json). Stem missed a second Tuolumne beneficiary, both systems in 3110005-009P, the second in 3210010-001P and eight TA links. No other scored errors. Ten of 17 positives mapped to frozen geography and size: two north, six central, two south, eight small and two larger. Seven lacked that metadata. Six additional registry probes span all six strata. The later workbook places CA1010006 at row 64 and the March report places CA0300037 on PDF p. 11. Four remain unmatched in the expanded demo. The primary packet remains frozen.
+
+### Error and ambiguity log
+
+- December PDF p. 7 prints CA55100013 and CA55100012. [August Appendix B, p. 10](https://www.waterboards.ca.gov/drinking_water/services/funding/documents/2026/appendix-b-dwsrf-comprehensive-list-26-27.pdf#page=10) and December workbook row 20 give CA5510013 and CA5510012. No automatic execution match for those two. Two linked IDs still share the package.
+- Work plan 7012-B is an amendment in the type column and new in the amount cell. 7399-A is new with an increase. 5749-F identifies a deactivated system. 6070-F says Country Villa while the consolidation list says County Villa. Review the actual instruments. Ongoing real-world resolution remains unknown even when transcription agrees.
+- Combined sheet rows 12–140 contain 129 projects, 207 distinct IDs, 214 unique beneficiary links and 54 multi-system rows. Rows 50 and 71 repeat an ID. Row 12 has Yes with no fiscal year. Row 89 estimates $1.9M while EC p. 1 gives $3,397,260. Row 100's Carver Tract ID and Riverdale Estates title warrant checking. Verify all flags before use.
+- Each event has one numeric figure per export, referenced by event key. Estimates are in their own column. Prior and change columns explain revisions. Never sum across these events. A corrected link remains visibly provisional with the original retained. A review status does not resolve service or eligibility.
+
+### The critical sibling test
+
+Original holdout had **zero eligible pairs**. The frozen [supplement](EXTENSION.md) first attempted a join to the DFA compilation. Without PWSIDs it yielded zero assessable pairs. The fallback screened searchable agreement excerpts in January–May and July–October Board reports. Candidate hits were checked against the combined list, excluding original demo, test and probe IDs as targets. Excerpts may miss events. These are selected positive tests, not a second unbiased benchmark.
+
+[18 pairs across 14 systems](paired.csv) retain **18/18** second listings after checking construction, **0/14** systems lose a sibling (descriptive upper 95% Wilson bound 21.5%). A one-row rule cannot show both sides of any pair. Real unmet needs hidden: **unknown**, because differing numbers can include overlapping work. First five scope checks follow.
+
+| PWSID | Report PDF page and December workbook row | What still needs verification |
+|---|---|---|
+| CA0310022 | March p. 11 / row 57 | Lake Amador and Oaks extension vs Ione Band improvements. Compare service areas. |
+| CA1010018 | February p. 14 / row 65 | Double L construction vs chromium planning. Check executed treatment scope. |
+| CA1500475 | March p. 12 / row 27 | Krista is named on both. Check if fluoride mitigation is included. |
+| CA1510051 | March p. 12 / row 27 | Same pair from Lebec's side. No independent award or extra dollars. |
+| CA2710020 | May p. 12 / row 99 | Phase 2 design overlaps. Confirm build coverage separately. |
+
+## What reproduced
+
+The checkout at XylemProject and its XylemEvaluation worktree were at d949581 with six modified plus three untracked files and three modified plus six untracked files respectively. Both were ten commits behind verified [GitHub main](https://github.com/palashraks-afk/XylemProject/commit/861f6832f6594999465a6efc9cd4b1468734c483). A third checkout under C:/workspace/xylem-technical-release-20261117/repo had four untracked release logs/receipts and two local commits 1885d53 and 6adb79f beyond d9f2a22. GitHub had three separate UI commits. This branch uses the richer local code in a writable clone, without merging the divergent UI. OneDrive Documents could not be inspected. The original working trees were untouched.
+
+Both tips produced identical five-budget outputs. At $500M with 30% priority, six historical system exclusions replace five selections. Scores were 619,770.7537 and 619,747.9431, a 0.0036806% difference relative to ranking. Relative gaps at $100M, $250M, $1B and $2B were 0%, 0.11018%, 0.00287% and 0%. The three-system replay goes 97 to 112 to 113 systems, with four entering and three leaving in the last step. The local 20-system audit reproduces 13 confirmed, six partial and one unresolved under its old labels. Unknown counts fall from 109 to 90 with no membership changes. [Exact output](history.json). These are historical arithmetic, not current funding determinations. No optimizer runs in the call-list interface. Modeled population, cost, benefit and exploratory weights cannot settle a scope question.
+
+Static verification passed on both tips. Restored and verified 335 inputs. The local Python suite initially passed 120/121 because the active UI hash predated 6adb79f's evidence link. Checked its diff and existing build hash, updated only the presentation receipt, then 121/121 passed. No training rerun. The frozen historical input and app trees remain unchanged. Node passed 110 allocation cases and 19 tests (nine historical, ten review). Chrome 159 checked editing, filtering, refresh, correction, rejection, download and a 360px layout. Python reconciled the actual CSV with 17 PDF labels, all 129 workbook rows and 214 links. Screenshot inspection and automated browser testing do not substitute for a practitioner.
+
+**Next gate.** Ask for independent adjudication of new paired cases and observe the partner's existing handoff. Run [the pilot](PILOT.md) only if the gap exists. Stop if their present tools already answer the questions with similar effort, any sibling disappears, or keeping the packet current consumes the time saved.

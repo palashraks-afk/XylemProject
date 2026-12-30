@@ -1,14 +1,14 @@
-import {active,build,citations,citation,csv,fallback,parse,ref,unknown,valid} from './model.mjs';
+import {supplement,active,build,citations,citation,csv,fallback,parse,ref,unknown,valid} from './model.mjs';
 const $=id=>document.getElementById(id);
 const el=(tag,text='',cls='')=>{
   const node=document.createElement(tag);
   node.textContent=text; node.className=cls; return node;
 };
 const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
-const samples='CA1010044 CA5010008 CA3600086 CA1500296 CA1500289 CA5510003 CA2000611 CA1010042 CA2700728';
+const samples='CA1010044 CA2710020 CA5010008 CA3600086 CA1500296 CA1500289 CA5510003 CA2000611 CA1010042 CA2700728';
 let packet,state,cases;
 function source(s) {
-  const a=el('a',s.title+' · '+(s.date?s.date+' · ':'')+'PDF p. '+s.page+' · '+s.locator+' ↗');
+  const a=el('a',s.title+' · '+(s.date?s.date+' · ':'')+(s.sheet?'row ':'PDF p. ')+s.page+' · '+s.locator+' ↗');
   a.href=s.url; a.target='_blank'; a.rel='noreferrer'; return a;
 }
 function save(message='Saved in this tab.') {
@@ -20,7 +20,7 @@ function menu(){
   const nav=$('systems'),q=$('search').value.trim().toLowerCase();
   nav.replaceChildren();
   for(const c of cases.filter(x=>(x.id+' '+x.name).toLowerCase().includes(q))){
-    const b=el('button',c.name),line=el('small',c.id),n=c.links.filter(active).length;
+    const b=el('button',c.name.includes('confirm identity')?'Confirm identity':c.name),line=el('small',c.id),n=c.links.filter(active).length;
     line.append(el('span',n?n+' linked':'Unknown')); b.append(line);
     b.setAttribute('aria-current',String(c.id===state.focus));
     b.onclick=()=>{state.focus=c.id; save(''); render(); $('detail').focus({preventScroll:innerWidth>760});};
@@ -63,11 +63,14 @@ function edit(c,l){
 }
 function card(c,l){
   const r=l.r,art=el('article'),head=el('div','','rowhead');
-  const label=r.event==='listed'?'Listed only · '+r.stage:r.stage+' · '+r.event;
-  head.append(el('span',label,'pill'+(r.event==='listed'?' amber':'')),el('small',l.status));
+  const label=r.source==='combined'?'Grant/PF · '+r.event+' · '+r.stage:r.stage+' · '+r.event;
+  head.append(el('span',label,'pill'+(r.source==='combined'?' amber':'')),el('small',l.status));
   art.append(head,el('h3',r.scope));
   const code=(r.workPlan?'Work plan ':'Project ')+ref(r)+(r.agreement?' · Agreement '+r.agreement:'');
   art.append(el('p',code+' · '+packet.docs[r.source][3]));
+  if(r.applicant)art.append(el('p','Applicant · '+r.applicant+'  /  Grant/PF fundable flag · '+r.fundable+'  /  '+r.fiscal+(r.added?'  /  Added '+r.added:'')));
+  if(r.source==='combined'&&c.links.some(x=>active(x)&&x.r.source!=='combined'&&x.r.project===r.project))
+    art.append(el('p','Same project number as another event above. Do not add this estimate to the reported funding.','warning'));
   const amounts=[r.amount==null?'No amount stated':money(r.amount)+' '+r.kind];
   if(r.prior!=null)amounts.push('previously '+money(r.prior));
   if(r.change!=null)amounts.push(r.change?'includes '+money(r.change)+' increase':'no change');
@@ -83,7 +86,7 @@ function card(c,l){
 }
 function render(){
   cases=build(packet,state.ids,state.edits,state.needs);
-  $('ids').value=state.ids.join(' ');$('count').textContent=cases.length;
+  if(!$('input').open)$('ids').value=state.ids.join(' ');$('count').textContent=cases.length;
   $('intro').textContent='Edit system list  ·  '+cases.length+' systems  /  '+cases.filter(c=>!c.links.some(active)).length+' without a usable link';
   menu();
   const c=cases.find(c=>c.id===state.focus),panel=$('detail'),head=el('div','','rowhead');
@@ -110,7 +113,9 @@ function render(){
 async function start(){
   const response=await fetch('packet.json',{cache:'no-store'});
   if(!response.ok)throw Error('Packet unavailable');
-  packet=await response.json();
+  const combined=await fetch('combined.json',{cache:'no-store'});
+  if(!combined.ok)throw Error('Combined list unavailable');
+  packet=supplement(await response.json(),await combined.json());
   try{state=JSON.parse(sessionStorage.getItem('equiflow:'+packet.version));}catch{}
   state??={ids:parse(samples),focus:'CA1010044',edits:{},needs:{}};
   $('examples').onclick=()=>$('ids').value=samples;

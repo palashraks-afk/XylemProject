@@ -1,0 +1,9 @@
+{
+  "reference.csv": "4a264589840874d89e5c775e3efe5fa518c54939d0fb4d16161e49d33793de07",
+  "paired.csv": "ba0525459f7f73a9569d4914281853ab780108f35a0abd074cd4267d97dc02ba",
+  "sources/combined.xlsx": "e2aa320c7a0252040a63cd7cf73a89364015aa909da7d9fa6a43d6d8ab05265b",
+  "sources/assistance.xlsx": "cbcd7661f22493245cfea8a0a9920a868b88662cdd8270a16db43ebc3f6f97a1",
+  "site/packet.json": "ab94c793014110898cdb7df0743c2335d6101cbfb2e719211d8378b10a2741c6",
+  "site/combined.json": "9baa8d2c56f8df87aa3004a6c24560d106d6c8cefcc30d15dee0b9e63b18360a",
+  "site/join.mjs": "7a5e1d53b86d459a239433f23fd4644ef858b308f08817e1fd9d32de0bd3ac5c"
+}

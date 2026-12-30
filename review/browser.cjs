@@ -59,6 +59,8 @@ const {execFileSync}=require('node:child_process');
     const probes=require('./results.json').probes.map(row=>row[0]);
     await page.fill('#ids',[...ids,...probes].join('\n'));await page.click('#portfolio button.primary');
     await download('packet');
+    await page.click('#intro');await page.click('#all');await page.click('#portfolio button.primary');
+    await download('all');
     await page.setViewportSize({width:360,height:790});
     for(const id of ['CA5510003','CA5000033','CA2000611']){
       await page.fill('#search',id);await page.locator('nav button').first().click();
@@ -66,6 +68,6 @@ const {execFileSync}=require('node:child_process');
     }
     await page.screenshot({path:path.join(temp,'mobile.png'),fullPage:true});
     assert.deepEqual(errors,[]);
-    execFileSync(process.env.PYTHON||'python',[path.join(__dirname,'verify_csv.py'),temp],{stdio:'inherit'});
+    execFileSync(process.env.PYTHON||'python',[path.join(__dirname,'verify_csv.py'),temp,...process.argv.slice(2)],{stdio:'inherit'});
   } finally {await browser?.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,6 +1,6 @@
 import http from 'node:http';
 import fs from 'node:fs';
-const files={'/':'index.html','/style.css':'style.css','/packet.json':'packet.json','/join.mjs':'join.mjs','/model.mjs':'model.mjs','/ui.mjs':'ui.mjs'};
+const files={'/':'index.html','/style.css':'style.css','/packet.json':'packet.json','/combined.json':'combined.json','/join.mjs':'join.mjs','/model.mjs':'model.mjs','/ui.mjs':'ui.mjs'};
 const types={html:'text/html',css:'text/css',json:'application/json',mjs:'text/javascript'};
 export function serve(port=8897){
   return http.createServer((req,res)=>{

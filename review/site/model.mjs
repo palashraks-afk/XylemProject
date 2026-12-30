@@ -1,4 +1,28 @@
 import {queue} from './join.mjs';
+// Keep the evaluation packet immutable. Attach the later list at display time.
+export function supplement(packet,combined){
+  const prior = new Map(packet.extra.filter(r=>r.source==='list').map(r=>[r.project,r]));
+  const listings=combined.rows.map(row=>{
+    const old=prior.get(row.project);
+    if(!old)return {...row};
+    if(old.amount!==row.amount||old.systems.join()!==row.systems.join())
+      throw Error('Reconcile changed listing '+row.project);
+    prior.delete(row.project);
+    return {...row,question:old.question,flag:[row.flag,old.flag].filter(Boolean).join(' '),
+      also:[['list',old.page,old.project],...(old.also??[])]};
+  });
+  for(const row of listings){
+    const ec=packet.ec[row.project];
+    if(!ec)continue;
+    row.also=[...(row.also??[]),['ec',ec.page,row.project+' • also on the EC fundable list']];
+    row.flag=[row.flag,'Separate emerging contaminants fundable listing.',
+      ec.estimate===row.amount?'':'EC estimate $'+ec.estimate.toLocaleString('en-US')+' differs. Verify cost basis and scope before use.'].filter(Boolean).join(' ');
+    row.otherProgram='EC fundable list';
+  }
+  const extra=[...packet.extra.filter(r=>r.source!=='list'),...prior.values(),...listings];
+  return {...packet,version:packet.version+'-combined',docs:{...packet.docs,combined:combined.source},
+    names:{...Object.fromEntries(extra.flatMap(r=>r.systems).map(id=>[id,'Confirm identity'])),...combined.names,...packet.names},extra};
+}
 export const valid = id => /^CA\d{7}$/.test(id);
 export function parse(text) {
   const ids = [...new Set(text.toUpperCase().split(/[\s,;]+/).filter(Boolean))];
@@ -11,12 +35,14 @@ export const ref = r => r.project || r.workPlan || r.agreement;
 export const eventKey = r => [r.source,r.page,ref(r)].join('/');
 export const citation = (packet,source,page,locator) => {
   const [date,title,url,period] = packet.docs[source];
-  return {date,title,period,locator,url:url+'#page='+page,page};
+  const sheet = source==='combined'?'Grant-PF FL & CL':'';
+  return {date,title,period,locator,sheet,url:sheet?url:url+'#page='+page,page};
 };
 export function citations(packet,r) {
   return [citation(packet,r.source,r.page,ref(r)),...(r.also??[]).map(a=>citation(packet,...a))];
 }
 export function unknown(r) {
+  if (r.source==='combined') return [r.flag,'List status alone does not establish execution or final cost.'].filter(Boolean).join(' ');
   if (r.flag) return r.flag;
   if (r.event==='listed') return 'Listing alone leaves execution and final cost unknown.';
   if (r.stage==='TA') return 'Construction financing is a separate question.';
@@ -65,16 +91,19 @@ export function exportRows(packet,cases) {
         original_id:l.original,proposed_id:l.target,source_beneficiaries:r.systems.join(' | '),
         disputed_ids:r.rawExceptions?.join(' | '),event_key:key,project:r.project,
         agreement:r.agreement,work_plan:r.workPlan,stage:r.stage,event:r.event,scope:r.scope,
-        amount_basis:r.kind,reported_usd_once:first?r.amount:null,prior_usd_once:first?r.prior:null,
+        other_listing:r.otherProgram,applicant:r.applicant,fundable_flag:r.fundable,fiscal_year:r.fiscal,list_added:r.added,
+        sheet:s.sheet,sheet_row:s.sheet?s.page:null,raw_beneficiaries:r.rawIds,
+        amount_basis:r.kind,estimate_usd_once:first&&r.kind==='estimate'?r.amount:null,
+        reported_usd_once:first&&r.kind!=='estimate'?r.amount:null,prior_usd_once:first?r.prior:null,
         change_usd_once:first?r.change:null,shared:r.systems.length>1,
-        action_period:s.period,source_date:s.date,pdf_page:s.page,source_url:s.url,row:s.locator,
+        action_period:s.period,source_date:s.date,pdf_page:s.sheet?null:s.page,source_url:s.url,row:s.locator,
         additional_sources:other.map(o=>[o.locator,o.date,o.url].join(' ')).join(' | '),
         unknown:unknown(r),question:active(l)?r.question:'Verify disputed link before using.'});
     }
   }
   return rows;
 }
-const fields='packet system_id name type status reason original_id proposed_id source_beneficiaries disputed_ids event_key project agreement work_plan stage event scope amount_basis reported_usd_once prior_usd_once change_usd_once shared action_period source_date pdf_page source_url row additional_sources unknown question'.split(' ');
+const fields='packet system_id name type status reason original_id proposed_id source_beneficiaries disputed_ids event_key project agreement work_plan stage event scope other_listing applicant fundable_flag fiscal_year list_added sheet sheet_row raw_beneficiaries amount_basis estimate_usd_once reported_usd_once prior_usd_once change_usd_once shared action_period source_date pdf_page source_url row additional_sources unknown question'.split(' ');
 function cell(v) {
   const raw=String(v??'');
   const safe=/^[\s\uFEFF]*[=+@-]|^[\t\r\n]/.test(raw)?"'"+raw:raw;
