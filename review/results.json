@@ -1,0 +1,253 @@
+{
+  "format": "[correct, denominator, percent, Wilson low %, high %]",
+  "explicit": {
+    "precision": [
+      17,
+      17,
+      100,
+      81.6,
+      100
+    ],
+    "recall": [
+      17,
+      17,
+      100,
+      81.6,
+      100
+    ],
+    "inclusive": [
+      17,
+      19,
+      89.5,
+      68.6,
+      97.1
+    ],
+    "stage": [
+      17,
+      17,
+      100,
+      81.6,
+      100
+    ],
+    "source": [
+      17,
+      17,
+      100,
+      81.6,
+      100
+    ],
+    "missing": [],
+    "falseLinks": [],
+    "stageErrors": [],
+    "citationErrors": [],
+    "unresolved": [
+      "CA1010006",
+      "CA0105009",
+      "CA0300037",
+      "CA0300011",
+      "CA1310001",
+      "CA1300009"
+    ]
+  },
+  "stem": {
+    "precision": [
+      5,
+      5,
+      100,
+      56.6,
+      100
+    ],
+    "recall": [
+      5,
+      17,
+      29.4,
+      13.3,
+      53.1
+    ],
+    "inclusive": [
+      5,
+      19,
+      26.3,
+      11.8,
+      48.8
+    ],
+    "stage": [
+      5,
+      5,
+      100,
+      56.6,
+      100
+    ],
+    "source": [
+      5,
+      5,
+      100,
+      56.6,
+      100
+    ],
+    "missing": [
+      "CA5510003 5510001-004C",
+      "CA3100038 3110005-009P",
+      "CA3110035 3110005-009P",
+      "CA3200150 3210010-001P",
+      "CA1000299 5749-F",
+      "CA1010005 5910-H",
+      "CA5000033 6070-F",
+      "CA5000218 6070-F",
+      "CA3600025 7012-B",
+      "CA3600123 7012-B",
+      "CA1503475 7296-B",
+      "CA5400714 7399-A"
+    ],
+    "falseLinks": [],
+    "stageErrors": [],
+    "citationErrors": [],
+    "unresolved": [
+      "CA5510003",
+      "CA3100038",
+      "CA3110035",
+      "CA3200150",
+      "CA1000299",
+      "CA1010005",
+      "CA5000033",
+      "CA5000218",
+      "CA3600025",
+      "CA3600123",
+      "CA1503475",
+      "CA5400714",
+      "CA1010006",
+      "CA0105009",
+      "CA0300037",
+      "CA0300011",
+      "CA1310001",
+      "CA1300009"
+    ]
+  },
+  "coverage": [
+    [
+      "CA5310001",
+      "north larger",
+      1536
+    ],
+    [
+      "CA4900568",
+      "north small",
+      18
+    ],
+    [
+      "CA2000611",
+      "central small",
+      11
+    ],
+    [
+      "CA1010005",
+      "central larger",
+      1650
+    ],
+    [
+      "CA5000033",
+      "central small",
+      10
+    ],
+    [
+      "CA5000218",
+      "central small",
+      23
+    ],
+    [
+      "CA3600025",
+      "south small",
+      45
+    ],
+    [
+      "CA3600123",
+      "south small",
+      42
+    ],
+    [
+      "CA1503475",
+      "central small",
+      238
+    ],
+    [
+      "CA5400714",
+      "central small",
+      11
+    ]
+  ],
+  "probes": [
+    [
+      "CA1010006",
+      "central larger",
+      2376
+    ],
+    [
+      "CA0105009",
+      "central small",
+      1
+    ],
+    [
+      "CA0300037",
+      "north larger",
+      567
+    ],
+    [
+      "CA0300011",
+      "north small",
+      20
+    ],
+    [
+      "CA1310001",
+      "south larger",
+      6249
+    ],
+    [
+      "CA1300009",
+      "south small",
+      124
+    ]
+  ],
+  "exceptions": [
+    {
+      "id": "CA55100013",
+      "name": "Columbia",
+      "number": "5510001-004C",
+      "stage": "construction",
+      "event": "executed",
+      "page": 7,
+      "amount": 1700968,
+      "exception": "malformed"
+    },
+    {
+      "id": "CA55100012",
+      "name": "Upper Basin",
+      "number": "5510001-004C",
+      "stage": "construction",
+      "event": "executed",
+      "page": 7,
+      "amount": 1700968,
+      "exception": "malformed"
+    },
+    {
+      "id": "CA5010008",
+      "name": "Hughson",
+      "number": "6070-F",
+      "stage": "TA",
+      "event": "amendment",
+      "page": 11,
+      "amount": 381293,
+      "exception": "demo"
+    },
+    {
+      "id": "CA5401003",
+      "name": "East Orosi",
+      "number": "7029-B",
+      "stage": "TA",
+      "event": "amendment",
+      "page": 11,
+      "amount": 279417,
+      "exception": "wastewater-demo"
+    }
+  ],
+  "multiScope": []
+}

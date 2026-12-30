@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EquiFlow • Drinking water follow-up</title>
+<link rel="stylesheet" href="style.css"><script type="module" src="ui.mjs"></script></head>
+<body>
+<header><div class="bar">
+<div class="brand"><svg viewBox="0 0 40 40" width="33" height="33" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#92ead6"/><path d="M7 16q7 -7 13 0t13 0M7 24q7 -7 13 0t13 0" stroke="#0e3941" stroke-width="3" fill="none"/></svg>EquiFlow</div>
+<span class="tag">California &nbsp; / &nbsp; Drinking water</span><span class="state">Local review</span></div></header>
+<main>
+<div class="intro"><div><h1>Prepare a follow-up list</h1>
+<p>Check each project separately. A signed agreement can leave other needs open.</p></div>
+<button class="primary" id="download" disabled>↓ &nbsp; Export all to CSV</button></div>
+<details id="input"><summary id="intro">Edit system list</summary>
+<form id="portfolio"><label for="ids">Public water system IDs (CA + seven digits, separated by spaces or commas)</label>
+<textarea id="ids" rows="3" required></textarea>
+<div class="line"><button class="primary">Apply list</button><button type="button" id="examples">Use sample</button><button type="button" id="all">Load packet IDs</button><span id="error" role="alert"></span></div></form></details>
+<div class="layout">
+<aside><div class="pad"><div class="line"><h2>Systems</h2><span id="count"></span></div>
+<input id="search" type="search" placeholder="Filter by name or ID" aria-label="Filter by name or ID"></div><nav id="systems" aria-label="Systems"></nav></aside>
+<section id="detail" aria-live="polite">Loading evidence…</section>
+</div>
+<p id="message" role="status"></p>
+<footer><strong>Limited public records · compiled Dec 30, 2026</strong>
+<p>Selected reports through Dec 1 and the Aug 3 project list. No live status. Missing evidence leaves funding unknown. Package amounts may cover several systems. Never sum estimates, amendments or work plans. CSV includes the whole applied list, even when filtered.</p>
+<p>Edits stay in this tab for the session. Export before closing. Use public information only.</p>
+<a href="https://www.waterboards.ca.gov/safer/safer_data.html" target="_blank" rel="noreferrer">SAFER tools ↗</a>
+<a href="https://public.waterboards.ca.gov/dfaAppSTAT/" target="_blank" rel="noreferrer">Pending applications only ↗</a>
+<a href="https://www.waterboards.ca.gov/drinking_water/services/funding/SRF.html" target="_blank" rel="noreferrer">Current lists ↗</a></footer>
+</main></body></html>

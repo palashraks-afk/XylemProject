@@ -1,0 +1,5 @@
+# Supplemental test • frozen after the original evaluation
+
+The December packet has zero paired cases. The Board's December 23 grant/PF workbook became accessible after the initial test. Preserve that result and add a separate descriptive cross-check. Workbook rows already inspected include Huron, Daggett, Weimar and Tuolumne. The DFA compilation workbook has not been opened.
+
+Match explicit PWSIDs from the December 23 list to explicit beneficiary IDs in the DFA compilation if it is accessible. Exclude the 32 demo IDs and December test and probe IDs for the supplementary count. Require a recorded executed construction event plus a different listed project number. Audit all eligible pairs for visibility and use the first five by system ID for a manual scope check. Distinguish a second listing from an actual open need. Report identifiers that cannot be linked and avoid guesses. A missing list row never resolves a need. Report this separately from the primary test regardless of outcome. No second reviewer.

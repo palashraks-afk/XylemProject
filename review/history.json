@@ -1,0 +1,406 @@
+{
+  "study": {
+    "snapshot": "806032f64da14561b81c55e72179ec22f299774fa97b9b5f08c4742909f9c0bd",
+    "settings": {
+      "budget": 500000000,
+      "equityWeight": 1,
+      "horizon": 5,
+      "routesEnabled": false,
+      "costMultiplier": 1
+    },
+    "metrics": {
+      "defaultPlan": {
+        "systems": 97,
+        "smallSystems": 48,
+        "failingSystems": 83,
+        "reportedPopulationSum": 476663,
+        "modeledCost": 487919470
+      },
+      "priorityPlan": {
+        "systems": 112,
+        "smallSystems": 70,
+        "failingSystems": 98,
+        "reportedPopulationSum": 393742,
+        "modeledCost": 486059328
+      },
+      "screenedPlan": {
+        "systems": 113,
+        "smallSystems": 71,
+        "failingSystems": 98,
+        "reportedPopulationSum": 393369,
+        "modeledCost": 485899060
+      }
+    },
+    "caseSystems": [
+      {
+        "id": "CA5401003",
+        "name": "East Orosi Community Services District",
+        "county": "Tulare",
+        "failing": true,
+        "connections": 103,
+        "reportedPopulation": 423,
+        "modeledCost": 2232668,
+        "selectedIn": [
+          "priorityPlan"
+        ]
+      },
+      {
+        "id": "CA3600086",
+        "name": "Daggett Comm Svcs Dist",
+        "county": "San Bernardino",
+        "failing": true,
+        "connections": 196,
+        "reportedPopulation": 795,
+        "modeledCost": 4248572,
+        "selectedIn": [
+          "priorityPlan",
+          "screenedPlan"
+        ]
+      },
+      {
+        "id": "CA2700728",
+        "name": "San Ardo Wd",
+        "county": "Monterey",
+        "failing": true,
+        "connections": 161,
+        "reportedPopulation": 575,
+        "modeledCost": 3489899,
+        "selectedIn": [
+          "screenedPlan"
+        ]
+      }
+    ],
+    "removedFromPriorityPlan": [
+      {
+        "id": "CA4510004",
+        "name": "Shasta Csa - Jones Valley, #6"
+      },
+      {
+        "id": "CA5401003",
+        "name": "East Orosi Community Services District"
+      },
+      {
+        "id": "CA5700623",
+        "name": "Davis Jusd - Fairfield School"
+      }
+    ],
+    "addedToScreenedPlan": [
+      {
+        "id": "CA1010042",
+        "name": "Malaga County Water District"
+      },
+      {
+        "id": "CA2700728",
+        "name": "San Ardo Wd"
+      },
+      {
+        "id": "CA4300779",
+        "name": "Lakeside Sd-Lakeside School"
+      },
+      {
+        "id": "CA4400660",
+        "name": "Rancho San Andreas"
+      }
+    ]
+  },
+  "audit": {
+    "snapshot": "806032f64da14561b81c55e72179ec22f299774fa97b9b5f08c4742909f9c0bd",
+    "budget": 500000000,
+    "smallSystemPriority": 0.3,
+    "cohortSystems": 20,
+    "cohortModeledCost": 212750082,
+    "shareOfScreenedModeledCost": 0.4376415889561728,
+    "dispositions": {
+      "partially documented": 6,
+      "confirmed": 13,
+      "unresolved": 1
+    },
+    "allocation": {
+      "before": {
+        "systems": 112,
+        "small": 70,
+        "population": 393196,
+        "cost": 486128575,
+        "roundedCost": 500000000,
+        "benefit": 619770.7537290913,
+        "construction": 0,
+        "unknown": 109
+      },
+      "after": {
+        "systems": 112,
+        "small": 70,
+        "population": 393196,
+        "cost": 486128575,
+        "roundedCost": 500000000,
+        "benefit": 619770.7537290913,
+        "construction": 13,
+        "unknown": 90
+      },
+      "entered": [],
+      "left": []
+    },
+    "benefitPerDollarRanking": {
+      "before": {
+        "systems": 114,
+        "small": 72,
+        "population": 393282,
+        "cost": 485895119,
+        "roundedCost": 500000000,
+        "benefit": 619747.943115396,
+        "construction": 0,
+        "unknown": 111
+      },
+      "after": {
+        "systems": 114,
+        "small": 72,
+        "population": 393282,
+        "cost": 485895119,
+        "roundedCost": 500000000,
+        "benefit": 619747.943115396,
+        "construction": 13,
+        "unknown": 92
+      },
+      "entered": [],
+      "left": []
+    }
+  },
+  "ledger": {
+    "snapshot": "806032f64da14561b81c55e72179ec22f299774fa97b9b5f08c4742909f9c0bd",
+    "smallSystemPriority": 0.3,
+    "tracked": [
+      "CA5401003",
+      "CA5410017",
+      "CA1100616",
+      "CA1500588",
+      "CA1500296",
+      "CA2000544"
+    ],
+    "summaries": [
+      {
+        "budget": 100000000,
+        "before": {
+          "systems": 50,
+          "small": 42,
+          "population": 152015,
+          "cost": 94015365,
+          "roundedCost": 100000000,
+          "benefit": 253668.53509958487,
+          "construction": 0,
+          "unknown": 49
+        },
+        "screened": {
+          "systems": 50,
+          "small": 42,
+          "population": 152015,
+          "cost": 94015365,
+          "roundedCost": 100000000,
+          "benefit": 253668.53509958487,
+          "construction": 0,
+          "unknown": 49
+        },
+        "ranking": {
+          "systems": 50,
+          "small": 42,
+          "population": 152015,
+          "cost": 94015365,
+          "roundedCost": 100000000,
+          "benefit": 253668.53509958487,
+          "construction": 0,
+          "unknown": 49
+        },
+        "entered": [],
+        "left": []
+      },
+      {
+        "budget": 250000000,
+        "before": {
+          "systems": 70,
+          "small": 51,
+          "population": 275150,
+          "cost": 241576380,
+          "roundedCost": 250000000,
+          "benefit": 453511.7924348134,
+          "construction": 2,
+          "unknown": 67
+        },
+        "screened": {
+          "systems": 75,
+          "small": 56,
+          "population": 275353,
+          "cost": 241040117,
+          "roundedCost": 250000000,
+          "benefit": 453142.87797575095,
+          "construction": 0,
+          "unknown": 73
+        },
+        "ranking": {
+          "systems": 78,
+          "small": 58,
+          "population": 275916,
+          "cost": 240751694,
+          "roundedCost": 250000000,
+          "benefit": 452644.16585206555,
+          "construction": 0,
+          "unknown": 76
+        },
+        "entered": [
+          "CA1800576",
+          "CA2400097",
+          "CA2701221",
+          "CA3600086",
+          "CA3600504",
+          "CA4300779",
+          "CA5400641"
+        ],
+        "left": [
+          "CA5401003",
+          "CA5410017"
+        ]
+      },
+      {
+        "budget": 500000000,
+        "before": {
+          "systems": 112,
+          "small": 70,
+          "population": 393742,
+          "cost": 486059328,
+          "roundedCost": 500000000,
+          "benefit": 620982.7654722559,
+          "construction": 4,
+          "unknown": 106
+        },
+        "screened": {
+          "systems": 112,
+          "small": 70,
+          "population": 393196,
+          "cost": 486128575,
+          "roundedCost": 500000000,
+          "benefit": 619770.7537290913,
+          "construction": 0,
+          "unknown": 109
+        },
+        "ranking": {
+          "systems": 114,
+          "small": 72,
+          "population": 393282,
+          "cost": 485895119,
+          "roundedCost": 500000000,
+          "benefit": 619747.943115396,
+          "construction": 0,
+          "unknown": 111
+        },
+        "entered": [
+          "CA1010042",
+          "CA1300009",
+          "CA1300616",
+          "CA2700728",
+          "CA4300779"
+        ],
+        "left": [
+          "CA1500296",
+          "CA1500588",
+          "CA5401003",
+          "CA5410017",
+          "CA5700623"
+        ]
+      },
+      {
+        "budget": 1000000000,
+        "before": {
+          "systems": 196,
+          "small": 128,
+          "population": 941150,
+          "cost": 976592934,
+          "roundedCost": 1000000000,
+          "benefit": 748006.9326629213,
+          "construction": 4,
+          "unknown": 188
+        },
+        "screened": {
+          "systems": 201,
+          "small": 133,
+          "population": 941063,
+          "cost": 975782759,
+          "roundedCost": 1000000000,
+          "benefit": 744989.558496215,
+          "construction": 0,
+          "unknown": 197
+        },
+        "ranking": {
+          "systems": 204,
+          "small": 136,
+          "population": 941095,
+          "cost": 975268024,
+          "roundedCost": 1000000000,
+          "benefit": 744968.1780577236,
+          "construction": 0,
+          "unknown": 200
+        },
+        "entered": [
+          "CA0707507",
+          "CA1300560",
+          "CA1800574",
+          "CA2000690",
+          "CA2700577",
+          "CA3710009",
+          "CA4100610",
+          "CA4900570",
+          "CA5100125"
+        ],
+        "left": [
+          "CA1500296",
+          "CA1500588",
+          "CA5401003",
+          "CA5410017"
+        ]
+      },
+      {
+        "budget": 2000000000,
+        "before": {
+          "systems": 409,
+          "small": 301,
+          "population": 1600548,
+          "cost": 1950137982,
+          "roundedCost": 2000000000,
+          "benefit": 831833.2423833694,
+          "construction": 4,
+          "unknown": 401
+        },
+        "screened": {
+          "systems": 411,
+          "small": 303,
+          "population": 1598090,
+          "cost": 1949744675,
+          "roundedCost": 2000000000,
+          "benefit": 826813.9924568767,
+          "construction": 0,
+          "unknown": 407
+        },
+        "ranking": {
+          "systems": 411,
+          "small": 303,
+          "population": 1598090,
+          "cost": 1949744675,
+          "roundedCost": 2000000000,
+          "benefit": 826813.9924568767,
+          "construction": 0,
+          "unknown": 407
+        },
+        "entered": [
+          "CA0300062",
+          "CA0800603",
+          "CA1009039",
+          "CA2000729",
+          "CA3700074",
+          "CA5602101"
+        ],
+        "left": [
+          "CA1500296",
+          "CA1500588",
+          "CA5401003",
+          "CA5410017"
+        ]
+      }
+    ]
+  }
+}
