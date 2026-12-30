@@ -1,8 +1,8 @@
 {
-  "reason": "Presentation-only release fixes. Frozen diagnostic results and every model/scoring input retain their original bytes. The original evaluated app source remains hash-checked; the active UI is additionally checked below. No diagnostic result was fitted or selected again. California v1 accessibility repairs supersede the f0fa600 presentation only; original diagnostic and release evidence are preserved. See audit/ACCESSIBILITY_REPAIRS.md. A guarded presentation-only name correction for CA5610029 is documented in audit/technical-release-2026-11-17/RELEASE_STATUS.md; frozen input and model bytes remain unchanged.",
+  "reason": "Presentation-only release fixes. Frozen diagnostic results and every model/scoring input retain their original bytes. The original evaluated app source remains hash-checked; the active UI is additionally checked below. No diagnostic result was fitted or selected again. California v1 accessibility repairs supersede the f0fa600 presentation only; original diagnostic and release evidence are preserved. See audit/ACCESSIBILITY_REPAIRS.md. A guarded presentation-only name correction for CA5610029 is documented in audit/technical-release-2026-11-17/RELEASE_STATUS.md; frozen input and model bytes remain unchanged. Local commit 6adb79f added the project evidence link to the detail card. Previous receipt retained in Git.",
   "path": "app/app.js",
   "archived_path": "audit/release-baseline/app.js",
   "archived_sha256": "f8fd829fc3bb4d057ccb39ca0d4c8a167133e6e60a2b4d7f43717ff52753c4ca",
-  "current_sha256": "af2874c3ba2de1bc2dccaef7c5c04c60442bfe8f2e0925e97603900836523477",
-  "previous_current_sha256": "581927a0541e4f408cf410ba709b2e607b7f62d64c15f822fea43f2b906e84c1"
+  "current_sha256": "fe8ca1f7f616a29c181a27b518833bbe226e15780e8ac4963dc53195dc4d69d2",
+  "previous_current_sha256": "af2874c3ba2de1bc2dccaef7c5c04c60442bfe8f2e0925e97603900836523477"
 }
